@@ -1,6 +1,6 @@
 # MerchantHub — Claude Code Master Context
 
-Status: Draft · Version: v1 · Updated: 2026-12-13
+Status: Approved · Version: v1 · Updated: 2026-12-13
 
 Global rules (change-size limits, commits, verification, secret hygiene) live in `~/.claude/CLAUDE.md`. Document rules live in `docs/README.md`. This file adds agent behaviour for this project only.
 
@@ -42,6 +42,7 @@ No deployment target exists yet. Run every command from `server/`.
 - **Test:** `./mvnw test`. Docker must be running: `ServerApplicationTests` starts PostgreSQL through Testcontainers.
 - **Single test:** `./mvnw test -Dtest=Class#method`
 - **Local run:** `./mvnw spring-boot:test-run` starts the app through `TestServerApplication` with a Testcontainers PostgreSQL.
+- Use `spring-boot:test-run`, not `spring-boot:run` — no datasource is configured.
 - **Never** disable database auto-configuration to make tests pass.
 
 ## 5. Data & Machine Learning Discipline
@@ -59,7 +60,7 @@ Use these harness tools. Do not invent a parallel process. Document states per s
 | Stage | Tool |
 |-------|------|
 | Discovery | `brainstorming`; Context7 for library docs (never trust memory for Spring Boot 4); Firecrawl for research; GitNexus once code exists |
-| Spec review | 1. brainstorming builder check: feasibility, completeness. 2. `sonnet-reviewer`: missing requirements, wrong assumptions, edge cases, design flaws |
+| Spec review | 1. brainstorming builder check: feasibility, completeness. 2. `sonnet-reviewer`: missing requirements, wrong assumptions, edge cases, design flaws; then Khanh |
 | Planning | `writing-plans` |
 | Plan review | `sonnet-reviewer` (the plan and its ADRs), then Khanh |
 | Implementation | `test-driven-development`; `subagent-driven-development` or `executing-plans`; `using-git-worktrees` |
@@ -71,7 +72,7 @@ Use these harness tools. Do not invent a parallel process. Document states per s
 - **Output paths:** these override the Superpowers defaults. Never write to `docs/superpowers/`.
     - brainstorming → `docs/02-requirements/features/<AREA>-<name>.md`. Register the AREA code first.
     - writing-plans → `docs/05-planning/plans/<PLAN-ID>-<name>.md`. Take the PLAN-ID from `docs/05-planning/README.md` first.
-- **Spec vs plan:** The spec holds FR, BR, UC and AC only. Technical ideas from brainstorming go to the plan's "Technical approach (draft)" section. Until the plan exists, keep them in the handoff.
+- **Spec vs plan:** The spec's normative content is FR, BR, UC and AC. Technical ideas from brainstorming go in the spec's final "Notes for planning (non-normative)" section; writing-plans moves them into the plan's "Technical approach (draft)" section and deletes the spec section.
 - **Reviews:** Every spec and plan is reviewed before Khanh sees it for approval. Record findings and their resolution in the document's Review section, labelled by reviewer.
 - **ADRs:** When a plan makes an architecture decision, write `docs/03-architecture/decisions/ADR-nnnn-<title>.md` with `Status: Proposed`. List it in the plan so Khanh accepts it explicitly.
 - **Code review:** Check that the built-in `/code-review` is available before invoking it. If it is not, say so. Never skip review silently.
@@ -109,4 +110,4 @@ Use these harness tools. Do not invent a parallel process. Document states per s
 Most of these files are created on demand: `docs/README.md` §4 lists each trigger. A missing file means its trigger has not occurred; never create an empty placeholder.
 
 ---
-*Maintainer notes: v1, pending Khanh's approval. The project-local `.claude/` directory is git-ignored and backed up nowhere: losing this machine loses its agents, skills and settings.*
+*Maintainer notes: v1. The project-local `.claude/` directory is git-ignored and backed up nowhere: losing this machine loses its agents, skills and settings.*
