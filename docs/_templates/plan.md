@@ -1,9 +1,10 @@
 <!--
 Template: implementation plan. Copy to docs/05-planning/plans/<PLAN-ID>-<name>.md.
 Owner: Khanh. Gate: Full; checkboxes and evidence are Living (docs/README.md §2). Needs an Approved spec.
-IDs: PLAN-<AREA>-<nn> (take it from docs/05-planning/README.md); tasks TASK-<AREA>-<plan nn>-<nn>.
+IDs: PLAN-<AREA>-<nn> (take it from docs/05-planning/README.md and bump the registry in the same commit); tasks TASK-<AREA>-<plan nn>-<nn>.
+Tests cite AC IDs in @DisplayName("AC-<AREA>-<nn>: …") (§7).
 New ADRs are listed here with Status: Proposed so Khanh accepts each one explicitly.
-Delete this comment.
+Mark non-approved content with fact markers (docs/README.md §1). Delete this comment.
 -->
 # PLAN-<AREA>-<nn>: <Plan name>
 

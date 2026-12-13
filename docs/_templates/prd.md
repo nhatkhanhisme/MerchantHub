@@ -1,6 +1,6 @@
 <!--
 Template: PRD. Copy to docs/01-product/PRD.md.
-Owner: Khanh. Gate: Full (docs/README.md §2). IDs: none; requirement IDs start in SRS.md and specs.
+Owner: Khanh. Gate: Full (docs/README.md §2). IDs: none. G1, J1 and M1 are document-local labels, not stable IDs; requirement IDs start in SRS.md and specs.
 Depends on constraints.md and glossary.md: link them, never restate them.
 Mark non-approved content with fact markers (docs/README.md §1). Delete this comment.
 -->
@@ -32,9 +32,11 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 1. <step>
 
 ## 5. Scope
-| In scope | Priority (§6) | Milestone |
-|---|---|---|
-| <capability> | Must / Should / Could | <milestone or —> |
+| In scope | Priority (§6) |
+|---|---|
+| <capability> | Must / Should / Could |
+
+Milestone membership lives in GitHub milestones; sequence lives in `roadmap.md`. Link them here, do not copy them.
 
 **Non-goals:** <what the product will not do, with the reason>.
 

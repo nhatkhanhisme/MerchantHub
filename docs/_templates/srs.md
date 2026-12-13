@@ -1,8 +1,9 @@
 <!--
 Template: SRS. Copy to docs/02-requirements/SRS.md.
 Owner: Khanh. Gate: Full (docs/README.md §2); the ID registry is Living, a new AREA code is Light.
-IDs: NFR-<AREA>-<nn> (AREA SYS for system-wide). Holds the AREA and ID registry (docs/README.md §6).
+IDs: NFR-<AREA>-<nn> (AREA SYS for system-wide). R1 labels below are document-local, not stable IDs. Holds the AREA and ID registry (docs/README.md §6).
 A value that depends on an open ADR is written TBD (ADR-nnnn).
+A removed NFR keeps its ID and gets "(Retired)" in front of its text (§6).
 Mark non-approved content with fact markers (docs/README.md §1). Delete this comment.
 -->
 # Software Requirements Specification
@@ -26,12 +27,12 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 | NFR-SYS-01 | <quality the system must have> | <checkable threshold> | <PRD goal, constraint or ADR> |
 
 ## 3. External interfaces
-| Interface | Direction | Purpose | Mechanism |
+| Interface | Direction | Purpose | Mechanism (ADR link) |
 |---|---|---|---|
 | <system> | in / out | <why> | TBD (ADR-nnnn) |
 
 ## 4. Cross-cutting rules
-| # | Rule | Mechanism |
+| # | Rule | Mechanism (ADR link) |
 |---|---|---|
 | R1 | <rule every feature obeys> | TBD (ADR-nnnn) |
 

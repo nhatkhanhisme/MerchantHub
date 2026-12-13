@@ -20,6 +20,14 @@ Delete this comment.
 - **Task:** <TASK-ID or short description>.
 - **Plan:** <link to plan and its GitHub issue, or "none" with the reason>.
 
+## Bootstrap progress (until step 8 of `docs/README.md` §9 is done)
+| Step | Item | State |
+|---|---|---|
+| <n> | <item> | <state> |
+
+## Board and roadmap
+<Links to the GitHub Project, open plan issues and `roadmap.md`. Never copy their content.>
+
 ## Blockers
 <None, or each blocker with what unblocks it.>
 

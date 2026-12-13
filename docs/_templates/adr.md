@@ -2,7 +2,8 @@
 Template: ADR. Copy to docs/03-architecture/decisions/ADR-nnnn-<title>.md (nnnn = highest existing + 1).
 Owner: Khanh. Gate: Full; Proposed until Khanh accepts (docs/README.md §2). IDs: ADR-nnnn.
 The only place this decision and its rationale live. Link evidence in 08-research/ instead of copying it.
-Delete this comment.
+Status values: Proposed | Accepted | Superseded by ADR-nnnn.
+Mark non-approved content with fact markers (docs/README.md §1). Delete this comment.
 -->
 # ADR-nnnn: <Decision title>
 
