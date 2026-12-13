@@ -24,7 +24,7 @@ Untagged text carries the document's status.
 Draft ──review──▶ In Review ──Khanh──▶ Approved ──merged──▶ Implemented ──▶ Deprecated / Superseded
 ADR:  Proposed (≈ In Review) ──Khanh──▶ Accepted (≈ Approved) ──▶ Superseded by ADR-nnnn
 ```
-- **Full gate:** Draft → agent review → In Review → Khanh → Approved. Feature specs get the brainstorming builder check, then `sonnet-reviewer`. Everything else in this class gets `sonnet-reviewer`.
+- **Full gate:** Draft → agent review → In Review → Khanh → Approved. Feature specs get the brainstorming builder check, then `requesting-code-review`. Everything else in this class gets `requesting-code-review`. The Draft is committed first; the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
 - **Light gate:** Draft → Khanh → Approved. No mandatory agent review.
 - **Living:** updated as work happens, reviewed in the diff, no status change.
 - Only Khanh moves a document to Approved, Accepted, Deprecated or Superseded.

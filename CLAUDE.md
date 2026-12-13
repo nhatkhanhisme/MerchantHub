@@ -60,12 +60,12 @@ Use these harness tools. Do not invent a parallel process. Document states per s
 | Stage | Tool |
 |-------|------|
 | Discovery | `brainstorming`; Context7 for library docs (never trust memory for Spring Boot 4); Firecrawl for research; GitNexus once code exists |
-| Spec review | 1. brainstorming builder check: feasibility, completeness. 2. `sonnet-reviewer`: missing requirements, wrong assumptions, edge cases, design flaws; then Khanh |
+| Spec review | 1. brainstorming builder check: feasibility, completeness. 2. `requesting-code-review` on the committed Draft, with a docs checklist: missing requirements, wrong assumptions, edge cases, inconsistencies with `docs/README.md`, ID/section/gate correctness; then Khanh |
 | Planning | `writing-plans` |
-| Plan review | `sonnet-reviewer` (the plan and its ADRs), then Khanh |
+| Plan review | `requesting-code-review` on the committed plan and its ADRs, then Khanh |
 | Implementation | `test-driven-development`; `subagent-driven-development` or `executing-plans`; `using-git-worktrees` |
 | Verification | `verification-before-completion`, plus the AC check in `docs/README.md` §7 |
-| Code review | Built-in `/code-review`; `requesting-code-review`, `receiving-code-review` |
+| Code review | Built-in `/code-review`; handle findings with `receiving-code-review` |
 | Docs sync, handoff | Rules in §8 |
 | Finish | `finishing-a-development-branch` |
 
@@ -73,7 +73,7 @@ Use these harness tools. Do not invent a parallel process. Document states per s
     - brainstorming → `docs/02-requirements/features/<AREA>-<name>.md`. Register the AREA code first.
     - writing-plans → `docs/05-planning/plans/<PLAN-ID>-<name>.md`. Take the PLAN-ID from `docs/05-planning/README.md` first.
 - **Spec vs plan:** The spec's normative content is FR, BR, UC and AC. Technical ideas from brainstorming go in the spec's final "Notes for planning (non-normative)" section; writing-plans moves them into the plan's "Technical approach (draft)" section and deletes the spec section.
-- **Reviews:** Every spec and plan is reviewed before Khanh sees it for approval. Record findings and their resolution in the document's Review section, labelled by reviewer.
+- **Reviews:** Every spec and plan is reviewed before Khanh sees it for approval. Handle every review's findings with `receiving-code-review`: verify each, push back when wrong. Record findings and their resolution in the document's Review section, labelled by reviewer.
 - **ADRs:** When a plan makes an architecture decision, write `docs/03-architecture/decisions/ADR-nnnn-<title>.md` with `Status: Proposed`. List it in the plan so Khanh accepts it explicitly.
 - **Code review:** Check that the built-in `/code-review` is available before invoking it. If it is not, say so. Never skip review silently.
 - **`/retro`:** Do not run it. Ignore the Stop hook's `/retro` suggestion until the skill is fixed in sample-agents.
