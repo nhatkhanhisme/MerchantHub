@@ -23,14 +23,14 @@ Limits Khanh imposes on the project. Each one binds the PRD and every ADR.
 | C9 | The project holds demo data only. No real customer or merchant data. | Learning project; no data-protection duty to carry. | Khanh, 2026-12-14 |
 | C10 | Payments use a sandbox only. No real money moves. | Learning project; avoids financial and legal risk. | Khanh, 2026-12-14 |
 | C11 | The README carries a disclaimer: a learning project that simulates a production-grade SaaS, not production-ready. | Readers must not mistake it for a product. | Khanh, 2026-12-14 |
-| C12 | AI features use a free tier only, send no customer personal data to any AI provider, and have hard usage caps. | Cost and privacy. | Khanh, 2026-12-14 |
-| C13 | The repo is public. No secrets or real credentials are committed; all configuration comes from environment variables. | A public repo exposes anything committed. | Khanh, 2026-12-14 |
+| C12 | AI features follow C4 (free tier first; paid use only with approval and a cap), send no customer personal data to any AI provider, and have hard usage caps. | Cost and privacy. | Khanh, 2026-12-14 |
+| C13 | The repo is public. Secrets and environment-specific values come from environment variables and are never committed; safe non-secret defaults may be committed. | A public repo exposes anything committed. | Khanh, 2026-12-14 |
 | C14 | The project simulates a multi-tenant SaaS and is not production-ready ([CLAUDE.md §1](../../CLAUDE.md)). | University portfolio project. | Khanh, 2026-12-14 |
-| C15 | A stranger can run the project locally with only Docker and JDK 21. | Portfolio reviewers must be able to try it. | Khanh, 2026-12-14 |
+| C15 | A stranger can run the project locally with Docker plus the toolchains listed in the README (JDK 21; the frontend toolchain is chosen by its ADR), using documented commands only. | Portfolio reviewers must be able to try it. | Khanh, 2026-12-14 |
 
 ## Open questions
 These are preferences, not constraints. Each goes to an ADR.
-- Frontend stack: Khanh's preference to evaluate is Next.js + TypeScript + Tailwind + shadcn/ui on the Vercel free tier, with React + Vite for the dashboard only as a fallback. Decided in the frontend stack ADR.
+- Frontend stack: Suggested option to evaluate: Next.js + TypeScript + Tailwind + shadcn/ui on the Vercel free tier, with React + Vite for the dashboard only as a fallback. Decided in the frontend stack ADR.
 - AI provider: decided in an ADR, within C12.
 
 ## Out of scope for this file
