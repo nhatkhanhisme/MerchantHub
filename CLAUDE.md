@@ -55,6 +55,8 @@ Not applicable until the PRD and ADRs exist.
 - **Hooks:** Never set `disableAllHooks` in project settings. It would turn off the global pre-tool-guard.
 
 ## 7. Subagent Orchestration & Workflow
+Harness = Superpowers skills + built-in /code-review only. No custom agents or skills. MCP tools (Context7, Firecrawl, GitHub) are allowed for lookup and external actions.
+
 Use these harness tools. Do not invent a parallel process. Document states per stage: `docs/README.md` §8.
 
 | Stage | Tool |
