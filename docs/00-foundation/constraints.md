@@ -30,7 +30,7 @@ Limits Khanh imposes on the project. Each one binds the PRD and every ADR.
 
 ## Open questions
 These are preferences, not constraints. Each goes to an ADR.
-- Frontend stack: Suggested option to evaluate: Next.js + TypeScript + Tailwind + shadcn/ui on the Vercel free tier, with React + Vite for the dashboard only as a fallback. Decided in the frontend stack ADR.
+- Frontend stack — suggested option to evaluate: Next.js + TypeScript + Tailwind + shadcn/ui on the Vercel free tier, with React + Vite for the dashboard only as a fallback. Decided in the frontend stack ADR.
 - AI provider: decided in an ADR, within C12.
 
 ## Out of scope for this file
