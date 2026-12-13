@@ -38,6 +38,11 @@ One PR per task, referencing the plan's issue. Each task stays within the global
 |---|---|---|
 | requesting-code-review | | |
 
+## Docs affected
+<Documents this plan changes, found with the update triggers in docs/README.md §5, or "none" with the reason. Fill it before the plan is marked Implemented.>
+
+- <document> — <what changes>
+
 ## Verification evidence
 <Per task: the command run, its result, and the PR. Before Implemented: a grep showing each listed AC in a passing test (docs/README.md §7).>
 
