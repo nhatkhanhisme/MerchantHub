@@ -111,6 +111,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | roadmap.md | Milestone sequence and rationale | PRD, GitHub milestones | status, plans | Sequence change | Light |
 | plans/*.md | Technical approach, tasks, review, evidence | spec, ADRs, architecture | Implementation | Plan change | Full; checkboxes and evidence: Living |
 | 06-engineering/* | Engineering conventions | ADRs, security-model | Implementation, review | Convention change | Light |
+| _templates/ | Document templates | README, CLAUDE.md | All authors | Document type or rule change | Light |
 | status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
 | handoffs/*.md | Session narrative | status | Next session | Session ends unfinished | Living |
 | 08-research/* | Evidence with sources | — | ADRs, specs | Research done | Living |
@@ -169,6 +170,8 @@ CLAUDE.md maps each stage to its harness tool. This table owns what happens to d
 | Finish | Plan and spec statuses per §2 | **Gate 3**: Khanh merges |
 
 **Tracking:** one GitHub issue per plan. Tasks are checkboxes in the plan.
+
+**Status sync:** the session that changes a fact recorded in status.md updates status.md in that same session.
 
 ### Change-type routing
 | Change type | Documents | Gates |
