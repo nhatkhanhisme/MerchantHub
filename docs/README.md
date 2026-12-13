@@ -92,7 +92,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 
 | Document | Owns | Depends on | Consumers | Update trigger | Gate |
 |---|---|---|---|---|---|
-| CLAUDE.md | Agent behaviour, gates, navigation, verified repo facts | this file | Every session | Workflow change | Full |
+| CLAUDE.md | Agent behaviour, harness tool per stage, navigation, verified repo facts | this file | Every session | Workflow change | Full |
 | docs/README.md | Document rules | — | All authors | Rule change | Full |
 | constraints.md | Imposed limits | — | PRD, ADRs | Limit change | Light |
 | glossary.md | Terms | — | All docs | New or changed term | Light |
