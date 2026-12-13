@@ -30,7 +30,6 @@ Foundation and pre-implementation planning. No application code.
 None.
 
 ## Waiting on Khanh
-- Wording of sample-agents issue #7 (stale CLAUDE.md context in subagents).
 - Merge of `chore/ai-workflow-restructure` into `develop`.
 
 ## Next action
