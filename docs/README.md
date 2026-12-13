@@ -128,7 +128,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 - BR (spec) → invariant (domain-model).
 
 **Content boundaries:**
-- A feature spec holds FR, BR, UC and AC only. The technical approach belongs to the plan's "Technical approach (draft)" section.
+- A feature spec's normative content is FR, BR, UC and AC. Technical ideas from brainstorming go in its final "Notes for planning (non-normative)" section; writing-plans moves them into the plan's "Technical approach (draft)" section and deletes the spec section. The plan owns the technical approach.
 - An ADR is the only place a decision and its rationale live.
 - `status.md` links to issues and the board; it never copies them.
 
