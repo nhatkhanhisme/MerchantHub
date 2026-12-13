@@ -30,6 +30,7 @@ ADR:  Proposed (≈ In Review) ──Khanh──▶ Accepted (≈ Approved) ─�
 - **Living:** updated as work happens, reviewed in the diff, no status change.
 - Only Khanh moves a document to Approved, Accepted, Rejected, Deprecated or Superseded.
 - Changing an Approved document sends it back through its gate: In Review for Full, Draft for Light.
+- Editorial fixes (typos, formatting, broken links; no change in meaning) to an Approved document need no new approval. Use a separate commit prefixed `docs(editorial):` and mention it in the session report.
 - A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through Khanh's merge.
 
 ## 3. Labels
