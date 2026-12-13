@@ -10,8 +10,8 @@
 Foundation and pre-implementation planning. No application code.
 
 ## Active work
-- **Branch:** `chore/ai-workflow-restructure`, created from `develop`. Not pushed; merge pending Khanh.
-- **Task:** documentation system setup (bootstrap steps 1–2). Done.
+- **Branch:** `docs/foundation`, created from `develop`. Not pushed.
+- **Task:** bootstrap step 3, `constraints.md`.
 - **Plan:** none. Bootstrap work follows `docs/README.md` §9, not a plan.
 
 ## Bootstrap progress (`docs/README.md` §9)
@@ -30,8 +30,7 @@ Foundation and pre-implementation planning. No application code.
 None.
 
 ## Waiting on Khanh
-- Merge of `chore/ai-workflow-restructure` into `develop`.
-- Review and push of sample-agents branch `docs/retire-sonnet-reviewer`.
+None.
 
 ## Next action
-Step 3, `constraints.md`, on a new branch from `develop`.
+Collect Khanh's answers to the constraints questions, then draft `docs/00-foundation/constraints.md`.
