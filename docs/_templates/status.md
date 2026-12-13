@@ -1,0 +1,38 @@
+<!--
+Template: status. Lives at docs/07-progress/status.md.
+Owner: Khanh. Class: Living (docs/README.md §2). IDs: cites PLAN and TASK IDs, defines none.
+A snapshot, not a history. Link issues and the board; never copy them. Update at the end of every task.
+Delete this comment.
+-->
+# Status
+
+| Field | Value |
+|---|---|
+| Class | Living (see `docs/README.md` §2) |
+| Updated | YYYY-MM-DD |
+| Latest handoff | [YYYY-MM-DD-<topic>](handoffs/YYYY-MM-DD-<topic>.md) |
+
+## Phase
+<Current phase in one line.>
+
+## Active work
+- **Branch:** `<branch>`, created from `develop`. <Pushed or not; merge state.>
+- **Task:** <TASK-ID or short description>.
+- **Plan:** <link to plan and its GitHub issue, or "none" with the reason>.
+
+## Bootstrap progress (until step 8 of `docs/README.md` §9 is done)
+| Step | Item | State |
+|---|---|---|
+| <n> | <item> | <state> |
+
+## Board and roadmap
+<Links to the GitHub Project, open plan issues and `roadmap.md`. Never copy their content.>
+
+## Blockers
+<None, or each blocker with what unblocks it.>
+
+## Waiting on Khanh
+- <decision or action>
+
+## Next action
+<One concrete step the next session starts with.>
