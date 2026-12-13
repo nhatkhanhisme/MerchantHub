@@ -89,7 +89,7 @@ Use these harness tools. Do not invent a parallel process.
 - **Memory:** Claude's persistent memory holds preferences and decisions about working style. Project facts belong in `docs/`.
 
 ## 9. Database & Timezone Rules
-- **Database (verified):** PostgreSQL. Tests use a Testcontainers `postgres:latest` container; pinning the image tag is an open question.
+- **Database (verified):** PostgreSQL. Tests use a Testcontainers `postgres:18` container, the newest major Flyway has verified. Revisit when the hosting ADR exists.
 - **Schema:** Changes go through Flyway only. 0 migrations exist. Migrations will live in `server/src/main/resources/db/migration`.
 - **Configuration:** `application.yaml` has no datasource. Only Testcontainers runs provide one.
 - **Timezone:** TBD — to be decided in an ADR.
