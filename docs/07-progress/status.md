@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
-| Updated | 2026-12-13 |
-| Latest handoff | [2026-12-13-docs-system-setup](handoffs/2026-12-13-docs-system-setup.md) |
+| Updated | 2026-12-14 |
+| Latest handoff | [2026-12-14-templates-and-reviewer-change](handoffs/2026-12-14-templates-and-reviewer-change.md) |
 
 ## Phase
 Foundation and pre-implementation planning. No application code.
@@ -30,7 +30,9 @@ Foundation and pre-implementation planning. No application code.
 None.
 
 ## Waiting on Khanh
+- Review of `docs/_templates/`.
 - Merge of `chore/ai-workflow-restructure` into `develop`.
+- Review and push of sample-agents branch `docs/retire-sonnet-reviewer`.
 
 ## Next action
 Khanh reviews `docs/_templates/`. After approval: step 3, `constraints.md`.
