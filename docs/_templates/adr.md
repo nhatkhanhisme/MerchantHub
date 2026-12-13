@@ -1,0 +1,42 @@
+<!--
+Template: ADR. Copy to docs/03-architecture/decisions/ADR-nnnn-<title>.md (nnnn = highest existing + 1).
+Owner: Khanh. Gate: Full; Proposed until Khanh accepts (docs/README.md §2). IDs: ADR-nnnn.
+The only place this decision and its rationale live. Link evidence in 08-research/ instead of copying it.
+Delete this comment.
+-->
+# ADR-nnnn: <Decision title>
+
+| Field | Value |
+|---|---|
+| Status | Proposed |
+| Owner | Khanh |
+| Accepted | — |
+| Updated | YYYY-MM-DD |
+| Supersedes | <ADR-nnnn or —> |
+| Superseded by | — |
+| Raised by | <plan, spec or bootstrap step> |
+
+## Context
+<The problem, the forces and the constraints that apply. Link constraints.md, SRS rules and research.>
+
+## Options
+### Option A: <name>
+- **Pros:** <…>
+- **Cons:** <…>
+
+### Option B: <name>
+- **Pros:** <…>
+- **Cons:** <…>
+
+## Decision
+<The chosen option and the mechanism, in one paragraph.>
+
+## Consequences
+- **Positive:** <…>
+- **Negative:** <…>
+- **Follow-up:** <documents to update, e.g. SRS TBD values, conventions>
+
+## Review
+| Reviewer | Finding | Resolution |
+|---|---|---|
+| requesting-code-review | | |

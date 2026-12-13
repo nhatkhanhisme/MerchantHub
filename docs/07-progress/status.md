@@ -11,14 +11,14 @@ Foundation and pre-implementation planning. No application code.
 
 ## Active work
 - **Branch:** `chore/ai-workflow-restructure`, created from `develop`. Not pushed; merge pending Khanh.
-- **Task:** documentation system setup (bootstrap steps 1–2).
+- **Task:** documentation system setup (bootstrap steps 1–2). Step 2 templates written; awaiting Khanh's review.
 - **Plan:** none. Bootstrap work follows `docs/README.md` §9, not a plan.
 
 ## Bootstrap progress (`docs/README.md` §9)
 | Step | Item | State |
 |---|---|---|
 | 1 | `docs/README.md`, CLAUDE.md v1, this file | Done (README and CLAUDE.md Approved 2026-12-13) |
-| 2 | `docs/_templates/` | Next |
+| 2 | `docs/_templates/` | Drafted, awaiting Khanh's review |
 | 3 | `constraints.md` | Not started |
 | 4 | `PRD.md` + `glossary.md` | Not started |
 | 5 | Foundation ADRs | Not started |
@@ -34,4 +34,4 @@ None.
 - Merge of `chore/ai-workflow-restructure` into `develop`.
 
 ## Next action
-Write the templates (step 2) in a fresh session. See the latest handoff.
+Khanh reviews `docs/_templates/`. After approval: step 3, `constraints.md`.
