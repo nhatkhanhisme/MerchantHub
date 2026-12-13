@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
+| Status | Approved |
 | Owner | Khanh |
-| Approved | — |
+| Approved | 2026-12-14 |
 | Updated | 2026-12-14 |
 
 Limits Khanh imposes on the project. Each one binds the PRD and every ADR.

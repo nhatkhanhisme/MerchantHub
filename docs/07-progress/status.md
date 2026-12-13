@@ -11,7 +11,7 @@ Foundation and pre-implementation planning. No application code.
 
 ## Active work
 - **Branch:** `docs/foundation`, created from `develop`. Not pushed.
-- **Task:** bootstrap step 3, `constraints.md`. Drafted; Light gate, Khanh approves.
+- **Task:** bootstrap step 3, `constraints.md`. Done.
 - **Plan:** none. Bootstrap work follows `docs/README.md` §9, not a plan.
 
 ## Bootstrap progress (`docs/README.md` §9)
@@ -19,7 +19,7 @@ Foundation and pre-implementation planning. No application code.
 |---|---|---|
 | 1 | `docs/README.md`, CLAUDE.md v1, this file | Done (README and CLAUDE.md Approved 2026-12-13) |
 | 2 | `docs/_templates/` | Done (approved 2026-12-14) |
-| 3 | `constraints.md` | Drafted, awaiting Khanh's approval |
+| 3 | `constraints.md` | Done (approved 2026-12-14) |
 | 4 | `PRD.md` + `glossary.md` | Not started |
 | 5 | Foundation ADRs | Not started |
 | 6 | `SRS.md` with ID registry | Not started |
@@ -30,7 +30,7 @@ Foundation and pre-implementation planning. No application code.
 None.
 
 ## Waiting on Khanh
-- Approval of `docs/00-foundation/constraints.md` (Light gate).
+None.
 
 ## Next action
-Khanh reviews `constraints.md`. After approval: step 4, `PRD.md` with `glossary.md`.
+Step 4, `PRD.md` with `glossary.md`, in a new session.
