@@ -1,0 +1,202 @@
+# MerchantHub Documentation System
+
+| Field | Value |
+|---|---|
+| Status | Approved |
+| Owner | Khanh |
+| Approved | 2026-12-13 |
+| Updated | 2026-12-13 |
+| Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with Khanh's answers |
+
+This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/CLAUDE.md`.
+
+## 1. Fact markers
+Inside any document, mark content that is not plain approved text:
+- `[Fact]`: verified in the repo, harness or a cited source.
+- `[Decided]`: stated by Khanh.
+- `[Proposal]`: suggested, not approved.
+- `[Assumption]`: unverified premise.
+
+Untagged text carries the document's status.
+
+## 2. Statuses and gate classes
+```
+Draft ──review──▶ In Review ──Khanh──▶ Approved ──merged──▶ Implemented ──▶ Deprecated / Superseded
+ADR:  Proposed (≈ In Review) ──Khanh──▶ Accepted (≈ Approved) ──▶ Superseded by ADR-nnnn
+```
+- **Full gate:** Draft → agent review → In Review → Khanh → Approved. Feature specs get the brainstorming builder check, then `sonnet-reviewer`. Everything else in this class gets `sonnet-reviewer`.
+- **Light gate:** Draft → Khanh → Approved. No mandatory agent review.
+- **Living:** updated as work happens, reviewed in the diff, no status change.
+- Only Khanh moves a document to Approved, Accepted, Deprecated or Superseded.
+- Changing an Approved document sends it back through its gate: In Review for Full, Draft for Light.
+- A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through Khanh's merge.
+
+## 3. Labels
+- **Now:** exists before the first feature code.
+- **On demand:** created when its trigger in §4 occurs, not before.
+- **Conditional:** created only if its trigger ever occurs.
+
+Never create an empty placeholder document.
+
+## 4. Tree
+```
+CLAUDE.md                                   Now          agent entry point
+docs/
+  README.md                                 Now          this file
+  00-foundation/
+    constraints.md                          Now          limits Khanh imposes (not NFRs, not the stack)
+    glossary.md                             Now          the only owner of terms
+  01-product/
+    PRD.md                                  Now          vision, goals, personas, journeys, scope & non-goals, priorities, metrics
+  02-requirements/
+    SRS.md                                  Now          actors, NFRs, external interfaces, cross-cutting rules, ID registry
+    features/<AREA>-<name>.md               On demand    trigger: a feature is brainstormed
+  03-architecture/
+    overview.md                             On demand    trigger: before the first plan. Mermaid C4 Context and Container diagrams
+    domain-model.md                         On demand    trigger: first spec introducing a persistent entity
+    security-model.md                       On demand    trigger: first spec touching users, roles or tenant-owned data
+    database/conventions.md                 On demand    trigger: before the first migration
+    database/erd.md                         On demand    trigger: before the first migration
+    api/conventions.md                      On demand    trigger: before the first endpoint
+    decisions/ADR-nnnn-<title>.md           On demand    trigger: a decision is needed (§9)
+  04-design/
+    ux-guidelines.md                        On demand    trigger: first UI feature spec
+    design-system.md                        On demand    trigger: first UI feature spec
+    user-flows/<AREA>-<flow>.md             Conditional  trigger: a UI feature has a multi-screen flow
+    wireframes/<AREA>-<screen>.<ext>        Conditional  trigger: a screen is being designed
+  05-planning/
+    README.md                               On demand    trigger: before the first plan (PLAN-ID registry)
+    roadmap.md                              On demand    trigger: PRD approved with more than one milestone
+    plans/<PLAN-ID>-<name>.md               On demand    trigger: a spec is Approved
+  06-engineering/
+    testing-strategy.md                     On demand    trigger: before the first plan
+    coding-standards.md                     On demand    trigger: first repeated review finding, or first plan needing a convention no ADR covers
+    error-handling.md                       On demand    trigger: before the first endpoint
+    security-guidelines.md                  On demand    trigger: before the first endpoint or credential/token handling
+    logging-monitoring.md                   On demand    trigger: first plan adding logs/metrics beyond framework defaults
+    deployment.md                           Conditional  trigger: hosting ADR accepted
+  07-progress/
+    status.md                               Now          current snapshot and resume point
+    handoffs/YYYY-MM-DD-<topic>.md          On demand    trigger: a session ends with unfinished work
+  08-research/
+    evaluations/<topic>.md                  On demand    trigger: a non-trivial comparison feeds an ADR
+    spikes/<topic>.md                       On demand    trigger: a time-boxed experiment runs
+  _templates/                               Now          templates for Now docs + feature spec, plan, ADR, handoff
+  _drafts/                                  Now          proposals that have no final home yet
+```
+- **Split rule:** a document nearing 500 lines is split by AREA into a folder. One index file in that folder keeps ownership.
+- **`_drafts/`:** holds only proposals with no final home. Specs, plans and handoffs are created at their final path with `Status: Draft`. A file leaves `_drafts/` when it is approved (moved) or rejected (deleted).
+
+## 5. Ownership
+Each kind of information has exactly one owner. Other documents link to it and never restate it.
+
+| Document | Owns | Depends on | Consumers | Update trigger | Gate |
+|---|---|---|---|---|---|
+| CLAUDE.md | Agent behaviour, gates, navigation, verified repo facts | this file | Every session | Workflow change | Full |
+| docs/README.md | Document rules | — | All authors | Rule change | Full |
+| constraints.md | Imposed limits | — | PRD, ADRs | Limit change | Light |
+| glossary.md | Terms | — | All docs | New or changed term | Light |
+| PRD.md | Vision, personas, journeys, scope, priorities, metrics | constraints, glossary | SRS, specs, roadmap | Scope or priority change | Full |
+| SRS.md | Actors, NFRs, external interfaces, cross-cutting rules | PRD, ADRs | Specs, architecture | New actor, NFR or rule | Full |
+| SRS ID registry | AREA codes, next free requirement IDs | — | Spec authors | New ID | Living; new AREA code: Light |
+| features/*.md | FR, BR, UC, AC of one feature | PRD, SRS, glossary | Plans, tests, design | Behaviour change | Full |
+| ADR-nnnn | Rationale and chosen mechanism of one decision | research | Everyone | New decision | Full |
+| overview.md | Containers, module structure | ADRs | Plans | Structure change | Light |
+| domain-model.md | Aggregates, entities, relationships | glossary, specs | Plans, database | Entity change | Light |
+| security-model.md | Roles, permissions, tenant boundaries | SRS, specs, ADRs | Plans, security-guidelines | Role or permission change | Full |
+| database/*.md | Data conventions, ERD | domain-model, ADRs | Plans, migrations | Convention or entity change | Light |
+| api/conventions.md | Error response format, API conventions | API conventions ADR | error-handling, frontend | Convention change | Light |
+| 04-design/* | UI rules, flows, wireframes | frontend ADR, specs | Frontend work | Design change | Light |
+| 05-planning/README.md | PLAN-ID registry | — | Plan authors | New plan | Living |
+| roadmap.md | Milestone sequence and rationale | PRD, GitHub milestones | status, plans | Sequence change | Light |
+| plans/*.md | Technical approach, tasks, review, evidence | spec, ADRs, architecture | Implementation | Plan change | Full; checkboxes and evidence: Living |
+| 06-engineering/* | Engineering conventions | ADRs, security-model | Implementation, review | Convention change | Light |
+| status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
+| handoffs/*.md | Session narrative | status | Next session | Session ends unfinished | Living |
+| 08-research/* | Evidence with sources | — | ADRs, specs | Research done | Living |
+
+**Owned outside `docs/`:**
+- Change history: git. There is no changelog until a first release exists.
+- Backlog and board: GitHub Issues and GitHub Projects in `nhatkhanhisme/MerchantHub`.
+- Milestone list, dates and membership: GitHub milestones. `roadmap.md` links to them.
+- Endpoints: the springdoc-generated OpenAPI document. `api/` holds conventions only.
+- Schema: Flyway migrations. `database/` holds conventions and the ERD only.
+
+**Ownership chains:** each link cites the one before it and never restates it.
+- Persona (PRD) → actor (SRS) → role (security-model).
+- Cross-cutting rule (SRS) → mechanism (ADR) → conventions (database, api docs).
+- BR (spec) → invariant (domain-model).
+
+**Content boundaries:**
+- A feature spec holds FR, BR, UC and AC only. The technical approach belongs to the plan's "Technical approach (draft)" section.
+- An ADR is the only place a decision and its rationale live.
+- `status.md` links to issues and the board; it never copies them.
+
+## 6. Naming and IDs
+- **File names:** ID-based, no dates: `<AREA>-<name>.md`, `<PLAN-ID>-<name>.md`, `ADR-nnnn-<title>.md`. Dates go in each file's metadata block. Exceptions: handoffs are dated, and research notes use a topic slug.
+- **ID form:** `<TYPE>-<AREA>-<nn>`. Types: `FR`, `BR`, `UC`, `AC`, `NFR` (AREA `SYS` for system-wide), `PLAN`. Tasks are `TASK-<AREA>-<plan nn>-<nn>` (e.g. `TASK-ORD-01-03`). ADRs are `ADR-nnnn`; the next number is the highest existing + 1.
+- **Registries:**
+  - `02-requirements/SRS.md` holds the AREA codes and the next free FR, BR, UC, AC and NFR number per area.
+  - `05-planning/README.md` holds the next free PLAN number per area.
+  - An AREA code is registered before its first file is created.
+- **Stability:**
+  - IDs are never reused. A removed item keeps its ID with status `Retired`.
+  - A changed AC gets a new ID, and the old one is retired.
+  - A new ID and its registry bump go in the same commit.
+  - Only one branch at a time edits a registry.
+
+## 7. Traceability
+- Every FR, BR and UC maps to at least one AC. The spec reviewer checks this.
+- A plan lists the AC IDs it satisfies, and links its spec and its GitHub issue.
+- A spec links its GitHub issues.
+- Tests cite AC IDs in `@DisplayName("AC-<AREA>-<nn>: …")`. Frontend browser tests follow the same rule.
+- Before a plan is marked Implemented, every AC it lists appears in at least one passing test (a grep over the test sources).
+
+## 8. Workflow: document states per stage
+CLAUDE.md maps each stage to its harness tool. This table owns what happens to documents.
+
+| Stage | Document change | Gate |
+|---|---|---|
+| Discovery | AREA registered; spec created at its final path: Draft | — |
+| Spec review | Draft → In Review; findings in the Review section, labelled by reviewer | Findings resolved or answered |
+| Spec approval | → Approved | **Gate 1**: Khanh |
+| Planning | Plan: Draft, with "Technical approach (draft)"; new ADRs: Proposed | Spec Approved |
+| Plan review | Plan and its ADRs → In Review / Proposed with findings | Findings resolved |
+| Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Khanh |
+| Implementation | Task checkboxes; one PR per task, referencing the plan's issue | Plan Approved |
+| Verification | Evidence recorded in the plan | §7 check passes |
+| Docs sync | Affected documents updated, or "none" stated; status.md updated | Before finish |
+| Finish | Plan and spec statuses per §2 | **Gate 3**: Khanh merges |
+
+**Tracking:** one GitHub issue per plan. Tasks are checkboxes in the plan.
+
+### Change-type routing
+| Change type | Documents | Gates |
+|---|---|---|
+| New feature or behaviour change | spec (new or revised) → plan | 1, 2, 3 |
+| Bug: code contradicts an existing AC | issue; regression test citing the AC; no spec change | code review, 3 |
+| Bug: the AC itself is wrong or missing | spec revision first, then as above | 1, then as above |
+| Refactor, no behaviour change | issue; plan only if it exceeds the global change-size limit | code review, 3 |
+| Dependency, build or config change | issue; ADR if it changes an architecture decision | ADR gate if any; code review, 3 |
+| Architecture decision outside a plan | ADR | Full |
+| Docs-only change | per the document's gate class | per class |
+
+## 9. Bootstrap order (before the first feature)
+1. This file, CLAUDE.md v1 and `07-progress/status.md`. Progress against this list lives in `status.md`.
+2. `_templates/`.
+3. `constraints.md`.
+4. `PRD.md`, with `glossary.md` co-drafted.
+5. Foundation ADRs, each Proposed until Khanh accepts:
+   - backend architecture style
+   - frontend stack
+   - frontend repo layout
+   - multi-tenancy mechanism
+   - authentication approach
+   - API conventions (error format, versioning, pagination)
+   - hosting
+   - timezone handling
+6. `SRS.md` with the ID registry. Values that depend on an open ADR are written `TBD (ADR-nnnn)`.
+7. On demand: `roadmap.md` when there is more than one milestone; `overview.md`, `testing-strategy.md` and `05-planning/README.md` before the first plan.
+8. First feature.
+
+**On demand ADRs**, created when a feature needs them: realtime transport, payment provider, AI provider, async processing.
