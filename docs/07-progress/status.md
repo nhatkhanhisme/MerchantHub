@@ -4,7 +4,7 @@
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
 | Updated | 2026-12-17 |
-| Latest handoff | [Phase 1 privacy review resolutions](handoffs/2026-12-17-agent-privacy-review.md) |
+| Latest handoff | [Phase 1 final review](handoffs/2026-12-17-agent-privacy-final-review.md) |
 
 ## Phase
 Foundation and pre-implementation planning. No application code.
@@ -13,9 +13,9 @@ Foundation and pre-implementation planning. No application code.
 - **Branch:** `codex/agent-privacy` from `develop` at `bc6fc01` (PR #2). Local only.
 - **Task:** Phase 1 draft for role-based attribution in shared instructions, skills and templates.
 - **Plan:** docs and workflow guidance only, routed under `docs/README.md` §8.
-- **Owner:** none pending assignment of an independent reviewer by the Project Owner. Codex (Implementer) addressed the findings.
-- **Review base:** `9541e5d`. Review the revision commit against this base; the original review covered `bc6fc01..9541e5d`. The revision remains Draft pending independent re-review.
-- **Gates:** Full for `AGENTS.md`, `CLAUDE.md` and `docs/README.md`. Light for the collaboration protocol and nine templates. Include both shared skills in review. The approved v2 ruleset remains in force.
+- **Owner:** none; the Project Owner's approval decision is pending.
+- **Review base:** `9541e5d`. Independent review of `9541e5d..2a482dd` is complete; the original review covered `bc6fc01..9541e5d`.
+- **Gates:** `AGENTS.md` v2, `CLAUDE.md` v3 and `docs/README.md` v3 are In Review under the Full gate. The collaboration protocol and nine templates remain pending Project Owner approval under the Light gate. The approved v2 ruleset remains in force.
 
 ## Ruleset v2 approval
 See the [v2 review record](handoffs/2026-12-16-v2-rules-review.md). The Project Owner approved the following package on 2026-12-17 at `c97fda4`. The package version is distinct from the document versions.
@@ -39,8 +39,8 @@ See the [v2 review record](handoffs/2026-12-16-v2-rules-review.md). The Project 
 None for the PRD and glossary. Deferred technical questions, not blockers for approval: backend architecture style (foundation ADR), payment provider (payment-provider ADR), suspended-workspace behaviour (platform admin spec, only if that Could row is built).
 
 ## Pending decisions
-- Assign an independent reviewer for the committed privacy revision.
+- Decide whether to approve the Phase 1 privacy revision under its applicable gates.
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Arrange independent re-review of `9541e5d..HEAD` before requesting Phase 1 approval.
+The Project Owner reviews the [final review record](handoffs/2026-12-17-agent-privacy-final-review.md) and decides on Phase 1 approval.

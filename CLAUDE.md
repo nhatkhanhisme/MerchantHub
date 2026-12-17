@@ -2,7 +2,7 @@
 
 # Claude Code additions
 
-Status: Draft · Version: v3 · Updated: 2026-12-17
+Status: In Review · Version: v3 · Updated: 2026-12-17
 
 The shared project rules are imported above from `AGENTS.md` and are not restated here. This file holds only what is specific to Claude Code. v1 (Approved 2026-12-13) is in git history.
 
