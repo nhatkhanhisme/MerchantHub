@@ -11,6 +11,8 @@ Record decisions in their owning document, not here. Delete this comment.
 | Class | Living (see `docs/README.md` §2) |
 | Date | YYYY-MM-DD |
 | Branch | `<branch>` (from `develop`, <pushed or not>) |
+| From → to | <agent> → <agent, or "next session"> |
+| Role requested | <Implementer / Reviewer / Tester / Planner> |
 | Status snapshot | [status.md](../status.md) |
 
 ## Objective
@@ -18,6 +20,12 @@ Record decisions in their owning document, not here. Delete this comment.
 
 ## Done
 - <item> (`<commit>`)
+
+## Files changed
+- `<path>`: <one line on what changed>
+
+## Verification
+- `<command>`: <result>, or "not run" and why
 
 ## Decisions
 <Links to the documents that record them, or "none".>

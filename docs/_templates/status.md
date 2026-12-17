@@ -19,6 +19,8 @@ Delete this comment.
 - **Branch:** `<branch>`, created from `develop`. <Pushed or not; merge state.>
 - **Task:** <TASK-ID or short description>.
 - **Plan:** <link to plan and its GitHub issue, or "none" with the reason>.
+- **Owner:** <agent and role, or "none"> (`docs/06-engineering/agent-collaboration.md`).
+- **Review base:** <commit or range under review and what the review covered, or "none">.
 
 ## Bootstrap progress (until step 8 of `docs/README.md` §9 is done)
 | Step | Item | State |

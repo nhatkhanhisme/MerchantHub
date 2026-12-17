@@ -1,6 +1,7 @@
 <!--
-Template: ADR. Copy to docs/03-architecture/decisions/ADR-nnnn-<title>.md (nnnn = highest existing + 1).
-Owner: Khanh. Gate: Full; Proposed until Khanh accepts (docs/README.md §2). IDs: ADR-nnnn.
+Template: ADR. Copy to docs/03-architecture/decisions/ADR-nnnn-<title>.md (nnnn = highest existing + 1; the first is 0001; no registry).
+Owner: Khanh. Gate: Full; Proposed is the Draft state: commit, review, resolve findings, then Khanh accepts or rejects (docs/README.md §2). IDs: ADR-nnnn.
+A decision change is a new ADR with Supersedes, never an edit of an Accepted ADR.
 The only place this decision and its rationale live. Link evidence in 08-research/ instead of copying it.
 Status values: Proposed | Accepted | Rejected | Superseded by ADR-nnnn.
 Mark non-approved content with fact markers (docs/README.md §1). Delete this comment.
@@ -40,4 +41,4 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| requesting-code-review | | |
+| <agent> (<skill>), <date> | | |

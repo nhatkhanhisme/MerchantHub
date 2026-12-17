@@ -49,4 +49,4 @@ Bump the next free number in the same commit that uses it. Only one branch edits
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| requesting-code-review | | |
+| <agent> (<skill>), <date> | | |

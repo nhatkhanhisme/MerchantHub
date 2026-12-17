@@ -1,0 +1,11 @@
+# Project-scoped Codex settings. Codex loads this file only when the project is trusted.
+# Project instructions live in AGENTS.md, not here.
+# Personal settings (model, provider, auth, notifications, MCP servers) belong in ~/.codex/config.toml.
+
+# Write only inside the workspace; ask before anything outside the sandbox.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+# Maven downloads and Testcontainers need escalation; Codex asks when they do.
+network_access = false
