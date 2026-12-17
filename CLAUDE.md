@@ -2,7 +2,7 @@
 
 # Claude Code additions
 
-Status: Approved · Version: v2 · Updated: 2026-12-17
+Status: Approved · Version: v3 · Updated: 2026-12-17
 
 The shared project rules are imported above from `AGENTS.md` and are not restated here. This file holds only what is specific to Claude Code. v1 (Approved 2026-12-13) is in git history.
 
@@ -19,9 +19,9 @@ Change-size limits, commit, verification and secret-hygiene rules come from `~/.
 
 ## Harness specifics
 - **Discovery:** Context7 for library docs, Firecrawl for research, GitNexus once code exists.
-- **Code review:** built-in `/code-review`. Check that it is available before invoking it. If it is not, say so and use `requesting-code-review`, or ask Khanh for a `cross-review` by Codex. Never skip review silently.
+- **Code review:** built-in `/code-review`. Check that it is available before invoking it. If it is not, say so and use `requesting-code-review`, or ask the Project Owner for a `cross-review` by Codex. Never skip review silently.
 - **`/retro`:** do not run it. Ignore the Stop hook's `/retro` suggestion until the skill is fixed in sample-agents.
-- **MCP:** Context7, Firecrawl and GitHub are allowed. GitHub writes need Khanh's approval first (`AGENTS.md` §4).
+- **MCP:** Context7, Firecrawl and GitHub are allowed. GitHub writes need the Project Owner's approval first (`AGENTS.md` §4).
 
 ## Memory
 Claude's persistent memory holds working-style preferences only. Project facts belong in `docs/`.

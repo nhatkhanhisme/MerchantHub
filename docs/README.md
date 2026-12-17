@@ -2,18 +2,20 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved (v2) |
-| Owner | Khanh |
-| Approved | 2026-12-17 (v2), 2026-12-13 (v1) |
+| Status | Approved (v3) |
+| Owner | Project Owner |
+| Approved | 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
 | Updated | 2026-12-17 |
-| Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with Khanh's answers |
+| Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with the Project Owner's answers |
 
 This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/AGENTS.md`, shared by every agent; Claude Code-only additions live in `/CLAUDE.md`.
+
+Apply the communication and privacy rules in [AGENTS.md §10](../AGENTS.md#communication-and-privacy) to all new content, including template examples.
 
 ## 1. Fact markers
 Inside any document, mark content that is not plain approved text:
 - `[Fact]`: verified in the repo, harness or a cited source.
-- `[Decided]`: stated by Khanh.
+- `[Decided]`: stated by the Project Owner.
 - `[Proposal]`: suggested, not approved.
 - `[Assumption]`: unverified premise.
 
@@ -21,20 +23,20 @@ Untagged text carries the document's status.
 
 ## 2. Statuses and gate classes
 ```
-Draft ──review──▶ In Review ──Khanh──▶ Approved ──merged──▶ Implemented ──▶ Deprecated / Superseded
-ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resolved──▶ Khanh ──▶ Accepted ──▶ Superseded by ADR-nnnn
+Draft ──review──▶ In Review ──Project Owner──▶ Approved ──merged──▶ Implemented ──▶ Deprecated / Superseded
+ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resolved──▶ Project Owner ──▶ Accepted ──▶ Superseded by ADR-nnnn
                                                                         └──▶ Rejected
 ```
-- **Full gate:** Draft → agent review → In Review → Khanh → Approved. Feature specs get the brainstorming builder check, then the agent review. Everything else in this class gets the agent review. The agent review is `requesting-code-review`, or `cross-review` by an agent that did not write the document (`docs/06-engineering/agent-collaboration.md`). The Draft is committed first (for an ADR, the Draft is its Proposed state); the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
-- **Light gate:** Draft → Khanh → Approved. No mandatory agent review.
+- **Full gate:** Draft → agent review → In Review → Project Owner → Approved. Feature specs get the brainstorming builder check, then the agent review. Everything else in this class gets the agent review. The agent review is `requesting-code-review`, or `cross-review` by an agent that did not write the document (`docs/06-engineering/agent-collaboration.md`). The Draft is committed first (for an ADR, the Draft is its Proposed state); the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
+- **Light gate:** Draft → Project Owner → Approved. No mandatory agent review.
 - **Living:** updated as work happens, reviewed in the diff, no status change.
-- Only Khanh moves a document to Approved, Accepted, Rejected, Deprecated or Superseded.
+- Only the Project Owner moves a document to Approved, Accepted, Rejected, Deprecated or Superseded.
 - Changing an Approved document sends it back through its gate. Full: the revision returns to Draft, is committed, gets the agent review, then moves to In Review. Light: back to Draft.
-- **ADR path:** a new ADR is created `Proposed`, which is its Draft state: Proposed does not mean reviewed. Commit it, run the agent review on that commit, and record findings and resolutions in the ADR's own Review section. Only then does Khanh accept or reject it.
-- An Accepted ADR is never edited to change its decision. A new ADR with `Supersedes` replaces it, and Khanh marks the old one `Superseded by ADR-nnnn`.
-- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at Khanh's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does Khanh approve. While the review runs, `status.md` records the review base and Owner. The writer records the findings and resolutions, labelled by reviewer, in a handoff note (`docs/07-progress/handoffs/`) that `status.md` links, before Khanh is asked to approve. The approval commit may cite the handoff; its message is not the only record, because commit bodies are lost on a squash merge.
+- **ADR path:** a new ADR is created `Proposed`, which is its Draft state: Proposed does not mean reviewed. Commit it, run the agent review on that commit, and record findings and resolutions in the ADR's own Review section. Only then does the Project Owner accept or reject it.
+- An Accepted ADR is never edited to change its decision. A new ADR with `Supersedes` replaces it, and the Project Owner marks the old one `Superseded by ADR-nnnn`.
+- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. The writer records the findings and resolutions, labelled by reviewer, in a handoff note (`docs/07-progress/handoffs/`) that `status.md` links, before the Project Owner is asked to approve. The approval commit may cite the handoff; its message is not the only record, because commit bodies are lost on a squash merge.
 - Editorial fixes (typos, formatting, broken links; no change in meaning) to an Approved document, including an Accepted ADR, need no new approval. Use a separate commit prefixed `docs(editorial):` and mention it in the session report.
-- A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through Khanh's merge.
+- A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through the Project Owner's merge.
 
 ## 3. Labels
 - **Now:** exists before the first feature code.
@@ -50,7 +52,7 @@ CLAUDE.md                                   Now          Claude Code additions; 
 docs/
   README.md                                 Now          this file
   00-foundation/
-    constraints.md                          Now          limits Khanh imposes (not NFRs, not the stack)
+    constraints.md                          Now          limits the Project Owner imposes (not NFRs, not the stack)
     glossary.md                             Now          the only owner of terms
   01-product/
     PRD.md                                  Now          vision, goals, personas, journeys, scope & non-goals, priorities, metrics
@@ -169,14 +171,14 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 |---|---|---|
 | Discovery | AREA registered; spec created at its final path: Draft | — |
 | Spec review | Draft → In Review; findings in the Review section, labelled by reviewer | Findings resolved or answered |
-| Spec approval | → Approved | **Gate 1**: Khanh |
+| Spec approval | → Approved | **Gate 1**: Project Owner |
 | Planning | Plan: Draft, with "Technical approach (draft)"; new ADRs: Proposed | Spec Approved |
 | Plan review | Plan → In Review; its ADRs stay Proposed. Findings go in the Review section of the document they concern (plan or ADR); the plan links its ADRs | Findings resolved |
-| Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Khanh |
+| Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Project Owner |
 | Implementation | Task checkboxes; one PR per task, referencing the plan's issue | Plan Approved |
 | Verification | Evidence recorded in the plan | §7 check passes |
 | Docs sync | Affected documents updated, or "none" stated; status.md updated | Before finish |
-| Finish | Plan and spec statuses per §2 | **Gate 3**: Khanh merges |
+| Finish | Plan and spec statuses per §2 | **Gate 3**: the Project Owner merges |
 
 **Tracking:** one GitHub issue per plan. Tasks are checkboxes in the plan.
 
@@ -198,7 +200,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 2. `_templates/`.
 3. `constraints.md`.
 4. `PRD.md`, with `glossary.md` co-drafted.
-5. Foundation ADRs, each Proposed until Khanh accepts:
+5. Foundation ADRs, each Proposed until the Project Owner accepts:
    - backend architecture style
    - frontend stack
    - frontend repo layout

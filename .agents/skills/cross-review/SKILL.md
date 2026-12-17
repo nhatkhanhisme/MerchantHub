@@ -9,17 +9,19 @@ An independent review by an agent that did not do the work. Protocol: `docs/06-e
 
 ## Steps
 1. **Load only what the review needs:** `AGENTS.md`, `docs/07-progress/status.md` (Owner, review base, scope), the documents it links (spec, plan, ADRs), and `docs/README.md` for docs reviews. Read the latest handoff only if `status.md` links one for this task. It is history; `status.md` wins on any conflict.
-2. **Fix the range.** An explicit range from Khanh wins. Otherwise use the review base in `status.md` through `HEAD`, plus any uncommitted diff it names. A handoff's range counts only if `status.md` points to it and its base is current. If there is no base, use `develop...HEAD` only when `git log develop..HEAD` shows just this task's commits; otherwise ask Khanh. Review that range only.
+2. **Fix the range.** An explicit range from the Project Owner wins. Otherwise use the review base in `status.md` through `HEAD`, plus any uncommitted diff it names. A handoff's range counts only if `status.md` points to it and its base is current. If there is no base, use `develop...HEAD` only when `git log develop..HEAD` shows just this task's commits; otherwise ask the Project Owner. Review that range only.
 3. **Check, in order:**
    - Correctness against each AC or requirement in scope; traceability (`docs/README.md` §7).
    - Scope: anything outside the plan or task.
    - Tests: meaningful, cite AC IDs, run with `./mvnw test` when code changed. Record the result; if you cannot run them, say so.
-   - Human-review areas in `AGENTS.md` §4 (auth, tenant isolation, tokens, migrations, payments): flag any change for Khanh.
+   - Human-review areas in `AGENTS.md` §4 (auth, tenant isolation, tokens, migrations, payments): flag any change for the Project Owner.
    - Secrets, hard-coded environment values, weakened safety checks.
    - Conventions: only the ones that exist in `docs/` or ADRs. Never invent one.
    - Docs: statuses, IDs, gates, links, and docs sync per `docs/README.md`.
-4. **Write the findings** as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<agent> (cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only Khanh can close (a missing decision or input) is tagged `[Blocked: Khanh]` instead of a severity. Leave Resolution empty for the implementer. If the document has no Review section, report in chat and say so.
-5. **Verdict in chat:** "ready", "ready after minor fixes" or "not ready", with the count per severity. `[Blocked: Khanh]` items are counted separately and do not make the verdict "not ready" on their own.
+4. **Write the findings** as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<tool> (Reviewer, cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only the Project Owner can close (a missing decision or input) is tagged `[Blocked: Project Owner]` instead of a severity. Leave Resolution empty for the implementer. If the document has no Review section, report in chat and say so.
+5. **Verdict in chat:** "ready", "ready after minor fixes" or "not ready", with the count per severity. `[Blocked: Project Owner]` items are counted separately and do not make the verdict "not ready" on their own.
+
+Follow `AGENTS.md` §10 when attributing work and quoting evidence.
 
 ## Never
 - Edit code, tests or the reviewed text outside the Review section.

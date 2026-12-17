@@ -4,20 +4,26 @@
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
 | Updated | 2026-12-17 |
-| Latest handoff | [Agent system baseline](handoffs/2026-12-17-agent-system-baseline.md) |
+| Latest handoff | [Phase 1 final review](handoffs/2026-12-17-agent-privacy-final-review.md) |
 
 ## Phase
 Foundation and pre-implementation planning. No application code.
 
 ## Active work
-- **Branch:** `docs/prd`, stacked on `chore/agent-infra` and `docs/foundation`. Local only.
-- **Task:** prepare the approved baseline for integration into `develop`.
-- **Plan:** docs only, routed under `docs/README.md` §8.
-- **Owner:** none pending integration decisions by the Project Owner.
-- **Review base:** `55736fa` for the v2 rules. Round 5 on `ed9e284..55736fa` was Ready. See the [findings and resolutions](handoffs/2026-12-16-v2-rules-review.md).
+- **Branch:** `codex/agent-privacy` from `develop` at `bc6fc01` (PR #2). Local only.
+- **Task:** Phase 1 privacy and role-based attribution approved locally; integration pending.
+- **Plan:** docs and workflow guidance only, routed under `docs/README.md` §8.
+- **Owner:** none; no integration work assigned.
+- **Review base:** `9541e5d`. The [final review](handoffs/2026-12-17-agent-privacy-final-review.md) of `9541e5d..2a482dd` was Ready. The [original review and resolutions](handoffs/2026-12-17-agent-privacy-review.md) cover `bc6fc01..9541e5d`.
+
+## Phase 1 approval
+After the final review, the Project Owner approved the entire Phase 1 snapshot at `adf8cee` on 2026-12-17 and authorized one local approval commit only.
+- **Full gate:** `AGENTS.md` v2, `CLAUDE.md` v3 and `docs/README.md` v3.
+- **Light gate:** `docs/06-engineering/agent-collaboration.md` and all nine templates in `docs/_templates/` at that snapshot. Template status fields still describe future documents.
+- **Shared skills:** `cross-review` and `handoff` in `.agents/skills/`.
 
 ## Ruleset v2 approval
-The Project Owner approved the following package on 2026-12-17 at `c97fda4`. The package version is distinct from the document versions.
+See the [v2 review record](handoffs/2026-12-16-v2-rules-review.md). The Project Owner approved the following package on 2026-12-17 at `c97fda4`. The package version is distinct from the document versions.
 - **Full gate:** `AGENTS.md` v1, `CLAUDE.md` v2 and `docs/README.md` v2.
 - **Light gate:** `docs/06-engineering/agent-collaboration.md` and the `adr`, `feature-spec`, `plan`, `prd`, `srs` and `status` templates in `docs/_templates/`. Template status fields describe future documents.
 - The Project Owner still coordinates agents. Delegation through Hermes requires a separate revision.
@@ -38,8 +44,8 @@ The Project Owner approved the following package on 2026-12-17 at `c97fda4`. The
 None for the PRD and glossary. Deferred technical questions, not blockers for approval: backend architecture style (foundation ADR), payment provider (payment-provider ADR), suspended-workspace behaviour (platform admin spec, only if that Could row is built).
 
 ## Pending decisions
-- Confirm the integration sequence and assign the writer for the next topic branch from updated `develop`.
+- Decide whether to publish `codex/agent-privacy` and open a pull request into `develop`.
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Review the integration options in the latest handoff before publishing branches or opening PRs. Preserve the approved rule text as the baseline for the privacy revision.
+Wait for the Project Owner's authorization before pushing, opening a pull request or merging. Phase 2 has not started.

@@ -1,6 +1,6 @@
 <!--
 Template: glossary. Copy to docs/00-foundation/glossary.md.
-Owner: Khanh. Gate: Light (docs/README.md §2). IDs: none.
+Owner: Project Owner. Gate: Light (docs/README.md §2). IDs: none.
 The only owner of terms. Other documents link here and never redefine a term.
 Delete this comment.
 -->
@@ -9,7 +9,7 @@ Delete this comment.
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Owner | Khanh |
+| Owner | Project Owner |
 | Approved | — |
 | Updated | YYYY-MM-DD |
 

@@ -1,6 +1,6 @@
 <!--
 Template: SRS. Copy to docs/02-requirements/SRS.md.
-Owner: Khanh. Gate: Full (docs/README.md §2); the ID registry is Living, a new AREA code is Light.
+Owner: Project Owner. Gate: Full (docs/README.md §2); the ID registry is Living, a new AREA code is Light.
 IDs: NFR-<AREA>-<nn> (AREA SYS for system-wide). R1 labels below are document-local, not stable IDs. Holds the AREA and ID registry (docs/README.md §6).
 A value that depends on an open ADR is written TBD (ADR-nnnn).
 A removed NFR keeps its ID and gets "(Retired)" in front of its text (§6).
@@ -11,7 +11,7 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Owner | Khanh |
+| Owner | Project Owner |
 | Approved | — |
 | Updated | YYYY-MM-DD |
 | Depends on | [PRD](../01-product/PRD.md), [ADRs](../03-architecture/decisions/) |
@@ -44,9 +44,9 @@ Bump the next free number in the same commit that uses it. Only one branch edits
 | SYS | System-wide | — | — | — | — | 01 |
 
 ## Open questions
-- <question> — owner, needed by
+- <question> — responsible role, needed by
 
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| <agent> (<skill>), <date> | | |
+| <tool> (Reviewer, <skill>), <date> | | |

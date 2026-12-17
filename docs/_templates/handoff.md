@@ -1,6 +1,6 @@
 <!--
 Template: session handoff. Copy to docs/07-progress/handoffs/YYYY-MM-DD-<topic>.md.
-Owner: Khanh. Class: Living (docs/README.md §2). IDs: cites PLAN, TASK and ADR IDs, defines none.
+Owner: Project Owner. Class: Living (docs/README.md §2). IDs: cites PLAN, TASK and ADR IDs, defines none.
 Write it when a session ends with unfinished work, then link it from status.md.
 Record decisions in their owning document, not here. Delete this comment.
 -->
@@ -11,7 +11,7 @@ Record decisions in their owning document, not here. Delete this comment.
 | Class | Living (see `docs/README.md` §2) |
 | Date | YYYY-MM-DD |
 | Branch | `<branch>` (from `develop`, <pushed or not>) |
-| From → to | <agent> → <agent, or "next session"> |
+| From → to | <tool and role> → <tool and role, or "next session"> |
 | Role requested | <Implementer / Reviewer / Tester / Planner> |
 | Status snapshot | [status.md](../status.md) |
 
