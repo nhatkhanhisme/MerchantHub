@@ -2,24 +2,21 @@
 
 # Claude Code additions
 
-Status: Approved · Version: v3 · Updated: 2026-12-17
+Status: Draft · Version: v4 · Updated: 2026-12-18
 
 The shared project rules are imported above from `AGENTS.md` and are not restated here. This file holds only what is specific to Claude Code. v1 (Approved 2026-12-13) is in git history.
-
-## Global rules
-Change-size limits, commit, verification and secret-hygiene rules come from `~/.claude/CLAUDE.md`. They are not restated here.
 
 ## Settings
 - `.claude/settings.json` is committed: the shared permission policy. Personal overrides go in `.claude/settings.local.json`; personal notes in `CLAUDE.local.md`. Both are git-ignored.
 - Never set `disableAllHooks` in project settings. It would turn off the global pre-tool-guard.
 
 ## Skills
-- Superpowers is installed at user level.
+- Use Superpowers when available; otherwise follow the manual procedures in `AGENTS.md` §7.
 - Shared project skills live in `.agents/skills/`. Each `.claude/skills/<name>` is a symlink to `../../.agents/skills/<name>`. Edit the target, never the link. A new shared skill needs a new symlink.
 
 ## Harness specifics
-- **Discovery:** Context7 for library docs, Firecrawl for research, GitNexus once code exists.
-- **Code review:** built-in `/code-review`. Check that it is available before invoking it. If it is not, say so and use `requesting-code-review`, or ask the Project Owner for a `cross-review` by Codex. Never skip review silently.
+- **Discovery:** use Context7, Firecrawl or GitNexus when available and relevant; otherwise use available sources and inspect the repository directly.
+- **Code review:** use `/code-review` when available, or `requesting-code-review` or `cross-review` if available. Otherwise request an independent manual review through the Project Owner per `AGENTS.md` §7. Never skip review silently.
 - **`/retro`:** do not run it. Ignore the Stop hook's `/retro` suggestion until the skill is fixed in sample-agents.
 - **MCP:** Context7, Firecrawl and GitHub are allowed. GitHub writes need the Project Owner's approval first (`AGENTS.md` §4).
 

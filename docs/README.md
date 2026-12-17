@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved (v3) |
+| Status | Draft (v4) |
 | Owner | Project Owner |
 | Approved | 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
-| Updated | 2026-12-17 |
+| Updated | 2026-12-18 |
 | Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with the Project Owner's answers |
 
 This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/AGENTS.md`, shared by every agent; Claude Code-only additions live in `/CLAUDE.md`.
@@ -27,7 +27,7 @@ Draft ──review──▶ In Review ──Project Owner──▶ Approved ─�
 ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resolved──▶ Project Owner ──▶ Accepted ──▶ Superseded by ADR-nnnn
                                                                         └──▶ Rejected
 ```
-- **Full gate:** Draft → agent review → In Review → Project Owner → Approved. Feature specs get the brainstorming builder check, then the agent review. Everything else in this class gets the agent review. The agent review is `requesting-code-review`, or `cross-review` by an agent that did not write the document (`docs/06-engineering/agent-collaboration.md`). The Draft is committed first (for an ADR, the Draft is its Proposed state); the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
+- **Full gate:** Draft → agent review → In Review → Project Owner → Approved. Feature specs get the brainstorming builder check, then the agent review. Everything else in this class gets the agent review. An agent that did not write the document reviews using `requesting-code-review` or `cross-review` when available, otherwise manually (`docs/06-engineering/agent-collaboration.md`). The Draft is committed first (for an ADR, the Draft is its Proposed state); the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
 - **Light gate:** Draft → Project Owner → Approved. No mandatory agent review.
 - **Living:** updated as work happens, reviewed in the diff, no status change.
 - Only the Project Owner moves a document to Approved, Accepted, Rejected, Deprecated or Superseded.
@@ -87,6 +87,7 @@ docs/
   07-progress/
     status.md                               Now          current snapshot and resume point
     handoffs/YYYY-MM-DD-<topic>.md          On demand    trigger: a session ends with unfinished work
+    reviews/YYYY-MM-DD-<topic>.md           On demand    evidence and review record for bounded work without a plan (§8)
   08-research/
     evaluations/<topic>.md                  On demand    trigger: a non-trivial comparison feeds an ADR
     spikes/<topic>.md                       On demand    trigger: a time-boxed experiment runs
@@ -125,6 +126,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | _templates/ | Document templates | README, AGENTS.md | All authors | Document type or rule change | Light |
 | status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
 | handoffs/*.md | Session narrative | status | Next session | Session ends unfinished | Living |
+| reviews/*.md | Planless bounded work: verification and review record | issue, AC if applicable | Reviewers, Project Owner | Bounded work without a plan | Living |
 | 08-research/* | Evidence with sources | — | ADRs, specs | Research done | Living |
 
 **Owned outside `docs/`:**
@@ -145,7 +147,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 - `status.md` links to issues and the board; it never copies them.
 
 ## 6. Naming and IDs
-- **File names:** ID-based, no dates: `<AREA>-<name>.md`, `<PLAN-ID>-<name>.md`, `ADR-nnnn-<title>.md`. Dates go in each file's metadata block. Exceptions: handoffs are dated, and research notes use a topic slug.
+- **File names:** ID-based, no dates: `<AREA>-<name>.md`, `<PLAN-ID>-<name>.md`, `ADR-nnnn-<title>.md`. Dates go in each file's metadata block. Exceptions: handoffs and bounded-work review records are dated, and research notes use a topic slug.
 - **ID form:** `<TYPE>-<AREA>-<nn>`. Types: `FR`, `BR`, `UC`, `AC`, `NFR` (AREA `SYS` for system-wide), `PLAN`. Tasks are `TASK-<AREA>-<plan nn>-<nn>` (e.g. `TASK-ORD-01-03`). ADRs are `ADR-nnnn`; the first is `ADR-0001` and the next is the highest existing + 1. There is no ADR registry. Planning labels (for example in `status.md`) are not IDs.
 - **Registries:**
   - `02-requirements/SRS.md` holds the AREA codes and the next free FR, BR, UC, AC and NFR number per area.
@@ -176,7 +178,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 | Plan review | Plan → In Review; its ADRs stay Proposed. Findings go in the Review section of the document they concern (plan or ADR); the plan links its ADRs | Findings resolved |
 | Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Project Owner |
 | Implementation | Task checkboxes; one PR per task, referencing the plan's issue | Plan Approved |
-| Verification | Evidence recorded in the plan | §7 check passes |
+| Verification | Evidence recorded in the plan, or the record below for bounded work without a plan | §7 check passes where applicable |
 | Docs sync | Affected documents updated, or "none" stated; status.md updated | Before finish |
 | Finish | Plan and spec statuses per §2 | **Gate 3**: the Project Owner merges |
 
@@ -188,12 +190,16 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 | Change type | Documents | Gates |
 |---|---|---|
 | New feature or behaviour change | spec (new or revised) → plan | 1, 2, 3 |
-| Bug: code contradicts an existing AC | issue; regression test citing the AC; no spec change | code review, 3 |
-| Bug: the AC itself is wrong or missing | spec revision first, then as above | 1, then as above |
-| Refactor, no behaviour change | issue; plan only if it exceeds the global change-size limit | code review, 3 |
+| Bounded bug restoring an Approved AC | issue; regression test citing the Approved AC and verification evidence; no separate implementation plan | code review, 3 |
+| Bug: the AC itself is wrong or missing | clarify and revise the spec first, then route the fix | 1, then applicable fix gates |
+| Bounded refactor preserving behaviour, public contracts, schema and security, with no new dependencies | issue; regression evidence; no separate implementation plan | code review, 3 |
 | Dependency, build or config change | issue; ADR if it changes an architecture decision | ADR gate if any; code review, 3 |
 | Architecture decision outside a plan | ADR | Full |
 | Docs-only change | per the document's gate class | per class |
+
+The plan exceptions do not cover sensitive changes, new behaviour or architectural risk. Other application changes require an Approved plan. Follow the limits and stop conditions in `AGENTS.md` §4; an undecided refactor boundary is referred to the Project Owner. Issue and integration requirements still apply; GitHub writes require authorization.
+
+For bounded work without a plan, create a tracked Living record at `docs/07-progress/reviews/YYYY-MM-DD-<topic>.md` and link it from `status.md`. Identify the issue, scope, applicable AC, review base and owner; record verification commands, results and gaps, and a Review table (`Reviewer | Finding | Resolution`) with findings, resolutions and independent re-review where required. The reviewer records findings and the implementer records resolutions. Carry the record with the work through review and integration. The Project Owner may authorize issue or PR updates separately; unavailable authorization does not replace the tracked record or authorize external writes.
 
 ## 9. Bootstrap order (before the first feature)
 1. This file, CLAUDE.md v1 and `07-progress/status.md`. Progress against this list lives in `status.md`.
