@@ -52,8 +52,8 @@ Mark non-approved content with fact markers (§1). Delete this comment.
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| <agent> (brainstorming), <date> | | |
-| <agent> (<skill>), <date> | | |
+| <tool> (Builder, brainstorming), <date> | | |
+| <tool> (Reviewer, <skill>), <date> | | |
 
 ## Notes for planning (non-normative)
 <Technical ideas from brainstorming. writing-plans moves them into the plan's "Technical approach (draft)" and deletes this section.>

@@ -54,4 +54,4 @@ Milestone membership lives in GitHub milestones; sequence lives in `roadmap.md`.
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| <agent> (<skill>), <date> | | |
+| <tool> (Reviewer, <skill>), <date> | | |

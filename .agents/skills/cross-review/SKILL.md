@@ -18,7 +18,7 @@ An independent review by an agent that did not do the work. Protocol: `docs/06-e
    - Secrets, hard-coded environment values, weakened safety checks.
    - Conventions: only the ones that exist in `docs/` or ADRs. Never invent one.
    - Docs: statuses, IDs, gates, links, and docs sync per `docs/README.md`.
-4. **Write the findings** as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<agent> (cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only the Project Owner can close (a missing decision or input) is tagged `[Blocked: Project Owner]` instead of a severity. Leave Resolution empty for the implementer. If the document has no Review section, report in chat and say so.
+4. **Write the findings** as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<tool> (Reviewer, cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only the Project Owner can close (a missing decision or input) is tagged `[Blocked: Project Owner]` instead of a severity. Leave Resolution empty for the implementer. If the document has no Review section, report in chat and say so.
 5. **Verdict in chat:** "ready", "ready after minor fixes" or "not ready", with the count per severity. `[Blocked: Project Owner]` items are counted separately and do not make the verdict "not ready" on their own.
 
 Follow `AGENTS.md` §10 when attributing work and quoting evidence.

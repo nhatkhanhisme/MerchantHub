@@ -41,4 +41,4 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| <agent> (<skill>), <date> | | |
+| <tool> (Reviewer, <skill>), <date> | | |

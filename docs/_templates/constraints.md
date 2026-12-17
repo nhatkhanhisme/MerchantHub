@@ -18,7 +18,7 @@ Limits the Project Owner imposes on the project. Each one binds the PRD and ever
 ## Constraints
 | # | Constraint | Reason | Source |
 |---|---|---|---|
-| 1 | <limit, stated so it can be checked> | <why it exists> | <who imposed it, when> |
+| 1 | <limit, stated so it can be checked> | <why it exists> | <responsible role or authoritative source, date> |
 
 ## Out of scope for this file
 NFRs (`docs/02-requirements/SRS.md`), technology choices (ADRs), product scope (`docs/01-product/PRD.md`).

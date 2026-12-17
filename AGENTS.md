@@ -107,7 +107,7 @@ Claude Code and Codex share this repo. The Project Owner assigns a role (Planner
 
 ### Communication and privacy
 - Address the user directly without using their personal name. Use **Project Owner** for the human approver and **Task Owner** for the agent responsible for the current task. Task ownership grants no approval rights.
-- In new documents, notes, reviews, handoffs and examples, identify contributors by tool and role. Use repository-relative paths. Omit personal names, private email addresses, local usernames, machine-specific paths, chat transcripts and sensitive logs.
+- In all agent communications and newly produced content, including chat responses, task assignments, worker results, documents, notes, reviews, handoffs and examples, identify contributors by tool and role. Use repository-relative paths. Omit personal names, private email addresses, local usernames, machine-specific paths, chat transcripts and sensitive logs.
 - Preserve technical identifiers, licenses, authorship and historical records. Attribute approval to the Project Owner only after an explicit decision.
 
 ## 11. Navigation
