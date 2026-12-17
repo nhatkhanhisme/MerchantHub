@@ -19,7 +19,9 @@ Only when switching tools or ending a session with unfinished work. Within a rev
 2. **Copy** `docs/_templates/handoff.md` to `docs/07-progress/handoffs/<today>-<topic>.md`. If that file already exists, add a suffix (`-2`). Remove the template comment.
 3. **Fill every field.** From/to: your tool and the recipient (or "next session"). Role requested: Implementer, Reviewer, Tester or Planner. Decisions: link the document that records each one; never record a decision only in the handoff. Mark unverified claims `[Assumption]`.
 4. **Update `docs/07-progress/status.md`:** the "Latest handoff" link, the Owner line under Active work (set to the recipient, or "none"), and the next action.
-5. **Commit with the work.** The handoff and the `status.md` change go in the same commit as the work they describe. Commit only with Khanh's approval. Then stop writing to the branch and report the handoff path in chat.
+5. **Commit with the work.** The handoff and the `status.md` change go in the same commit as the work they describe. Commit only with the Project Owner's approval. Then stop writing to the branch and report the handoff path in chat.
+
+Follow `AGENTS.md` §10 when attributing work and quoting evidence.
 
 ## Never
 - Paste diffs or long logs into the handoff; link commits and paths instead.

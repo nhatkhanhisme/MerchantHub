@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Approved · Version: v1 · Updated: 2026-12-17
+Status: Draft · Version: v2 · Updated: 2026-12-17
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
@@ -26,21 +26,21 @@ Read only what the task needs.
 - **Missing requirements:** stop, add the item to the spec's "Open questions", and ask. Never fill a gap with a guess.
 
 ## 3. Ownership zones
-Solo project. Khanh owns every zone and is the only approver.
+The Project Owner is responsible for every zone and is the sole approver.
 
 | Zone | Rule |
 |---|---|
 | `server/**` | `./mvnw test` passes (Docker running) before any commit that touches it. |
-| `server/src/main/resources/db/migration` | Flyway migrations only. Destructive SQL needs Khanh's approval. |
+| `server/src/main/resources/db/migration` | Flyway migrations only. Destructive SQL needs the Project Owner's approval. |
 | `docs/**`, `AGENTS.md`, `CLAUDE.md` | Rules in `docs/README.md`. |
 | `.agents/skills/` | Shared agent skills. Edit them here, never through the `.claude/skills/` symlinks. |
-| `.claude/settings.json`, `.codex/config.toml` | Shared tool policy. Changes need Khanh's approval. |
+| `.claude/settings.json`, `.codex/config.toml` | Shared tool policy. Changes need the Project Owner's approval. |
 | Frontend | Not started. Location set by ADR. |
 
 ## 4. Hard limits
-- **Branches:** work on a topic branch created from `develop`. Never commit to `develop` or `main` directly. Branches merge into `develop` by squash merge; Khanh does the merge.
+- **Branches:** work on a topic branch created from `develop`. Never commit to `develop` or `main` directly. Branches merge into `develop` by squash merge; the Project Owner performs the merge.
 - **Commits:** one commit per reviewable unit: the Draft commit, then one "address review" commit per review round. `status.md` and any handoff change go in the same commit as the work.
-- **Ask Khanh first:** commit, push, merge, deploy, delete files, create/edit/close GitHub issues or PRs, add or upgrade a dependency.
+- **Ask the Project Owner first:** commit, push, merge, deploy, delete files, create/edit/close GitHub issues or PRs, add or upgrade a dependency.
 - **Plan first:** no application code without an Approved plan. Route every change by type: `docs/README.md` §8.
 - **Gates:** an agent never moves its own work past Draft or In Review, or an ADR past Proposed (`docs/README.md` §2).
 - **Scope control:** one concern per reviewable unit. Out-of-scope findings go to a question list or a proposed GitHub issue, never into the diff. No refactoring outside the task.
@@ -80,7 +80,7 @@ Already fixed:
 | Verification | `verification-before-completion`, plus the AC check in `docs/README.md` §7 | Evidence in the plan |
 | Code review | tool-specific review (`CLAUDE.md`), or `cross-review` by the other agent; findings handled with `receiving-code-review` | Findings in the plan's Review section |
 | Handoff | `handoff`, only when switching tools or ending a session with unfinished work | Note in `docs/07-progress/handoffs/` |
-| Finish | `finishing-a-development-branch` | Khanh squash-merges into `develop` |
+| Finish | `finishing-a-development-branch` | The Project Owner squash-merges into `develop` |
 
 - These output paths override skill defaults. Never write to `docs/superpowers/`.
 - Spec vs plan boundaries and ADR rules: `docs/README.md` §5 and §8.
@@ -88,7 +88,7 @@ Already fixed:
 - **Backlog:** GitHub Issues and Projects in `nhatkhanhisme/MerchantHub`. One issue per plan; tasks are plan checkboxes; one PR per task, referencing the plan's issue.
 
 ## 8. Working with another agent
-Claude Code and Codex share this repo. Khanh assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by Khanh.
+Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
 - **One writer per branch.** The writer owns the task until it hands off.
 - Hand off with the `handoff` skill only when switching tools or ending a session with unfinished work. Within a review loop, update the Owner line in `status.md` instead. Review another agent's work with the `cross-review` skill.
 - Full protocol: `docs/06-engineering/agent-collaboration.md`.
@@ -104,6 +104,11 @@ Claude Code and Codex share this repo. Khanh assigns a role (Planner, Implemente
 - Project facts live in `docs/`, never only in an agent's private memory or chat history.
 - Durable knowledge: specs, plans, ADRs, conventions (git). Current snapshot: `docs/07-progress/status.md`. Session narrative: handoffs. Nothing else holds task state.
 - **Language:** all docs, filenames and directory names are in English.
+
+### Communication and privacy
+- Address the user directly without using their personal name. Use **Project Owner** for the human approver and **Task Owner** for the agent responsible for the current task. Task ownership grants no approval rights.
+- In new documents, notes, reviews, handoffs and examples, identify contributors by tool and role. Use repository-relative paths. Omit personal names, private email addresses, local usernames, machine-specific paths, chat transcripts and sensitive logs.
+- Preserve technical identifiers, licenses, authorship and historical records. Attribute approval to the Project Owner only after an explicit decision.
 
 ## 11. Navigation
 - Document rules and full tree: `docs/README.md`

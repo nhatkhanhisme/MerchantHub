@@ -1,6 +1,6 @@
 <!--
 Template: status. Lives at docs/07-progress/status.md.
-Owner: Khanh. Class: Living (docs/README.md §2). IDs: cites PLAN and TASK IDs, defines none.
+Owner: Project Owner. Class: Living (docs/README.md §2). IDs: cites PLAN and TASK IDs, defines none.
 A snapshot, not a history. Link issues and the board; never copy them. Update at the end of every task.
 Delete this comment.
 -->
@@ -33,7 +33,7 @@ Delete this comment.
 ## Blockers
 <None, or each blocker with what unblocks it.>
 
-## Waiting on Khanh
+## Pending decisions
 - <decision or action>
 
 ## Next action

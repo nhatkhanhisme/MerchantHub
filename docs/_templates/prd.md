@@ -1,6 +1,6 @@
 <!--
 Template: PRD. Copy to docs/01-product/PRD.md.
-Owner: Khanh. Gate: Full (docs/README.md §2). IDs: none. G1, J1 and M1 are document-local labels, not stable IDs; requirement IDs start in SRS.md and specs.
+Owner: Project Owner. Gate: Full (docs/README.md §2). IDs: none. G1, J1 and M1 are document-local labels, not stable IDs; requirement IDs start in SRS.md and specs.
 Depends on constraints.md and glossary.md: link them, never restate them.
 Mark non-approved content with fact markers (docs/README.md §1). Delete this comment.
 -->
@@ -9,7 +9,7 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Owner | Khanh |
+| Owner | Project Owner |
 | Approved | — |
 | Updated | YYYY-MM-DD |
 | Depends on | [constraints](../00-foundation/constraints.md), [glossary](../00-foundation/glossary.md) |
@@ -25,7 +25,7 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 ## 3. Personas
 | Persona | Context | Needs | Pain today |
 |---|---|---|---|
-| <name> | <role, business size> | <what they need> | <what hurts> |
+| <persona label> | <role, business size> | <what they need> | <what hurts> |
 
 ## 4. Journeys
 ### J1: <persona> <achieves outcome>
@@ -49,7 +49,7 @@ Milestone membership lives in GitHub milestones; sequence lives in `roadmap.md`.
 | M1 | <metric> | <target> | <method> |
 
 ## Open questions
-- <question> — owner, needed by
+- <question> — responsible role, needed by
 
 ## Review
 | Reviewer | Finding | Resolution |

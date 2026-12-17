@@ -1,6 +1,6 @@
 <!--
 Template: feature spec. Copy to docs/02-requirements/features/<AREA>-<name>.md.
-Owner: Khanh. Gate: Full; review is the brainstorming builder check, then requesting-code-review or cross-review (docs/README.md §2).
+Owner: Project Owner. Gate: Full; review is the brainstorming builder check, then requesting-code-review or cross-review (docs/README.md §2).
 IDs: FR-, BR-, UC-, AC-<AREA>-<nn>. Register the AREA first (SRS registry, Light gate). Bump the next-free numbers in the same commit that adds the IDs.
 Normative content is FR, BR, UC and AC only. Every FR, BR and UC maps to at least one AC (§7).
 Gaps go to Open questions, never into a guess.
@@ -12,7 +12,7 @@ Mark non-approved content with fact markers (§1). Delete this comment.
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Owner | Khanh |
+| Owner | Project Owner |
 | Approved | — |
 | Updated | YYYY-MM-DD |
 | AREA | <AREA> |
@@ -47,7 +47,7 @@ Mark non-approved content with fact markers (§1). Delete this comment.
 | AC-<AREA>-01 | <context> | <action> | <observable outcome> |
 
 ## Open questions
-- <question> — owner, needed by
+- <question> — responsible role, needed by
 
 ## Review
 | Reviewer | Finding | Resolution |
