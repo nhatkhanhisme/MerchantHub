@@ -1,6 +1,6 @@
 <!--
 Template: feature spec. Copy to docs/02-requirements/features/<AREA>-<name>.md.
-Owner: Khanh. Gate: Full; review is the brainstorming builder check, then requesting-code-review (docs/README.md §2).
+Owner: Khanh. Gate: Full; review is the brainstorming builder check, then requesting-code-review or cross-review (docs/README.md §2).
 IDs: FR-, BR-, UC-, AC-<AREA>-<nn>. Register the AREA first (SRS registry, Light gate). Bump the next-free numbers in the same commit that adds the IDs.
 Normative content is FR, BR, UC and AC only. Every FR, BR and UC maps to at least one AC (§7).
 Gaps go to Open questions, never into a guess.
@@ -52,8 +52,8 @@ Mark non-approved content with fact markers (§1). Delete this comment.
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| brainstorming | | |
-| requesting-code-review | | |
+| <agent> (brainstorming), <date> | | |
+| <agent> (<skill>), <date> | | |
 
 ## Notes for planning (non-normative)
 <Technical ideas from brainstorming. writing-plans moves them into the plan's "Technical approach (draft)" and deletes this section.>

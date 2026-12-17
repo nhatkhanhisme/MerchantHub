@@ -20,5 +20,16 @@ logs/
 # Docker
 docker-compose.override.yml
 
-# Claude Code (project-local, personal)
-.claude/
+# Claude Code: share settings.json and skills/ (symlinks to .agents/skills); keep the rest personal
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Codex: share the project config only
+.codex/*
+!.codex/config.toml
+
+# Agent worktrees (using-git-worktrees)
+.worktrees/

@@ -1,0 +1,27 @@
+---
+name: cross-review
+description: Use in MerchantHub when asked to independently review work another agent handed off (a code diff, branch, spec, plan or ADR), or when assigned the Reviewer role. Read-only on the work; writes findings to the owning document's Review section.
+---
+
+# Cross-review
+
+An independent review by an agent that did not do the work. Protocol: `docs/06-engineering/agent-collaboration.md`.
+
+## Steps
+1. **Load only what the review needs:** `AGENTS.md`, `docs/07-progress/status.md` (Owner, review base, scope), the documents it links (spec, plan, ADRs), and `docs/README.md` for docs reviews. Read the latest handoff only if `status.md` links one for this task. It is history; `status.md` wins on any conflict.
+2. **Fix the range.** An explicit range from Khanh wins. Otherwise use the review base in `status.md` through `HEAD`, plus any uncommitted diff it names. A handoff's range counts only if `status.md` points to it and its base is current. If there is no base, use `develop...HEAD` only when `git log develop..HEAD` shows just this task's commits; otherwise ask Khanh. Review that range only.
+3. **Check, in order:**
+   - Correctness against each AC or requirement in scope; traceability (`docs/README.md` §7).
+   - Scope: anything outside the plan or task.
+   - Tests: meaningful, cite AC IDs, run with `./mvnw test` when code changed. Record the result; if you cannot run them, say so.
+   - Human-review areas in `AGENTS.md` §4 (auth, tenant isolation, tokens, migrations, payments): flag any change for Khanh.
+   - Secrets, hard-coded environment values, weakened safety checks.
+   - Conventions: only the ones that exist in `docs/` or ADRs. Never invent one.
+   - Docs: statuses, IDs, gates, links, and docs sync per `docs/README.md`.
+4. **Write the findings** as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<agent> (cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only Khanh can close (a missing decision or input) is tagged `[Blocked: Khanh]` instead of a severity. Leave Resolution empty for the implementer. If the document has no Review section, report in chat and say so.
+5. **Verdict in chat:** "ready", "ready after minor fixes" or "not ready", with the count per severity. `[Blocked: Khanh]` items are counted separately and do not make the verdict "not ready" on their own.
+
+## Never
+- Edit code, tests or the reviewed text outside the Review section.
+- Fix findings yourself, commit, or push.
+- Report a finding you have not checked against the file.

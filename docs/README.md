@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved |
+| Status | Approved (v2) |
 | Owner | Khanh |
-| Approved | 2026-12-13 |
-| Updated | 2026-12-13 |
+| Approved | 2026-12-17 (v2), 2026-12-13 (v1) |
+| Updated | 2026-12-17 |
 | Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with Khanh's answers |
 
-This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/CLAUDE.md`.
+This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/AGENTS.md`, shared by every agent; Claude Code-only additions live in `/CLAUDE.md`.
 
 ## 1. Fact markers
 Inside any document, mark content that is not plain approved text:
@@ -22,14 +22,18 @@ Untagged text carries the document's status.
 ## 2. Statuses and gate classes
 ```
 Draft ──review──▶ In Review ──Khanh──▶ Approved ──merged──▶ Implemented ──▶ Deprecated / Superseded
-ADR:  Proposed (≈ In Review) ──Khanh──▶ Accepted (≈ Approved) ──▶ Superseded by ADR-nnnn
-                              └─Khanh──▶ Rejected
+ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resolved──▶ Khanh ──▶ Accepted ──▶ Superseded by ADR-nnnn
+                                                                        └──▶ Rejected
 ```
-- **Full gate:** Draft → agent review → In Review → Khanh → Approved. Feature specs get the brainstorming builder check, then `requesting-code-review`. Everything else in this class gets `requesting-code-review`. The Draft is committed first; the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
+- **Full gate:** Draft → agent review → In Review → Khanh → Approved. Feature specs get the brainstorming builder check, then the agent review. Everything else in this class gets the agent review. The agent review is `requesting-code-review`, or `cross-review` by an agent that did not write the document (`docs/06-engineering/agent-collaboration.md`). The Draft is committed first (for an ADR, the Draft is its Proposed state); the review runs on that commit range with a docs checklist (missing requirements, wrong assumptions, edge cases, inconsistencies with this file, ID/section/gate correctness).
 - **Light gate:** Draft → Khanh → Approved. No mandatory agent review.
 - **Living:** updated as work happens, reviewed in the diff, no status change.
 - Only Khanh moves a document to Approved, Accepted, Rejected, Deprecated or Superseded.
-- Changing an Approved document sends it back through its gate: In Review for Full, Draft for Light.
+- Changing an Approved document sends it back through its gate. Full: the revision returns to Draft, is committed, gets the agent review, then moves to In Review. Light: back to Draft.
+- **ADR path:** a new ADR is created `Proposed`, which is its Draft state: Proposed does not mean reviewed. Commit it, run the agent review on that commit, and record findings and resolutions in the ADR's own Review section. Only then does Khanh accept or reject it.
+- An Accepted ADR is never edited to change its decision. A new ADR with `Supersedes` replaces it, and Khanh marks the old one `Superseded by ADR-nnnn`.
+- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at Khanh's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does Khanh approve. While the review runs, `status.md` records the review base and Owner. The writer records the findings and resolutions, labelled by reviewer, in a handoff note (`docs/07-progress/handoffs/`) that `status.md` links, before Khanh is asked to approve. The approval commit may cite the handoff; its message is not the only record, because commit bodies are lost on a squash merge.
+- Editorial fixes (typos, formatting, broken links; no change in meaning) to an Approved document, including an Accepted ADR, need no new approval. Use a separate commit prefixed `docs(editorial):` and mention it in the session report.
 - A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through Khanh's merge.
 
 ## 3. Labels
@@ -41,7 +45,8 @@ Never create an empty placeholder document.
 
 ## 4. Tree
 ```
-CLAUDE.md                                   Now          agent entry point
+AGENTS.md                                   Now          shared agent entry point (Codex reads it; Claude Code imports it)
+CLAUDE.md                                   Now          Claude Code additions; imports AGENTS.md
 docs/
   README.md                                 Now          this file
   00-foundation/
@@ -70,6 +75,7 @@ docs/
     roadmap.md                              On demand    trigger: PRD approved with more than one milestone
     plans/<PLAN-ID>-<name>.md               On demand    trigger: a spec is Approved
   06-engineering/
+    agent-collaboration.md                  Now          roles, ownership, handoff and review between agents
     testing-strategy.md                     On demand    trigger: before the first plan
     coding-standards.md                     On demand    trigger: first repeated review finding, or first plan needing a convention no ADR covers
     error-handling.md                       On demand    trigger: before the first endpoint
@@ -93,7 +99,9 @@ Each kind of information has exactly one owner. Other documents link to it and n
 
 | Document | Owns | Depends on | Consumers | Update trigger | Gate |
 |---|---|---|---|---|---|
-| CLAUDE.md | Agent behaviour, harness tool per stage, navigation, verified repo facts | this file | Every session | Workflow change | Full |
+| AGENTS.md | Shared agent behaviour, harness skill per stage, navigation, verified repo facts | this file | Every agent session | Workflow change | Full |
+| CLAUDE.md | Claude Code-only settings, skills and tools | AGENTS.md | Claude Code sessions | Claude Code change | Full |
+| agent-collaboration.md | Roles, ownership, handoff and review protocol between agents | AGENTS.md | Every multi-agent task | Protocol change | Light |
 | docs/README.md | Document rules | — | All authors | Rule change | Full |
 | constraints.md | Imposed limits | — | PRD, ADRs | Limit change | Light |
 | glossary.md | Terms | — | All docs | New or changed term | Light |
@@ -112,7 +120,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | roadmap.md | Milestone sequence and rationale | PRD, GitHub milestones | status, plans | Sequence change | Light |
 | plans/*.md | Technical approach, tasks, review, evidence | spec, ADRs, architecture | Implementation | Plan change | Full; checkboxes and evidence: Living |
 | 06-engineering/* | Engineering conventions | ADRs, security-model | Implementation, review | Convention change | Light |
-| _templates/ | Document templates | README, CLAUDE.md | All authors | Document type or rule change | Light |
+| _templates/ | Document templates | README, AGENTS.md | All authors | Document type or rule change | Light |
 | status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
 | handoffs/*.md | Session narrative | status | Next session | Session ends unfinished | Living |
 | 08-research/* | Evidence with sources | — | ADRs, specs | Research done | Living |
@@ -136,7 +144,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 
 ## 6. Naming and IDs
 - **File names:** ID-based, no dates: `<AREA>-<name>.md`, `<PLAN-ID>-<name>.md`, `ADR-nnnn-<title>.md`. Dates go in each file's metadata block. Exceptions: handoffs are dated, and research notes use a topic slug.
-- **ID form:** `<TYPE>-<AREA>-<nn>`. Types: `FR`, `BR`, `UC`, `AC`, `NFR` (AREA `SYS` for system-wide), `PLAN`. Tasks are `TASK-<AREA>-<plan nn>-<nn>` (e.g. `TASK-ORD-01-03`). ADRs are `ADR-nnnn`; the next number is the highest existing + 1.
+- **ID form:** `<TYPE>-<AREA>-<nn>`. Types: `FR`, `BR`, `UC`, `AC`, `NFR` (AREA `SYS` for system-wide), `PLAN`. Tasks are `TASK-<AREA>-<plan nn>-<nn>` (e.g. `TASK-ORD-01-03`). ADRs are `ADR-nnnn`; the first is `ADR-0001` and the next is the highest existing + 1. There is no ADR registry. Planning labels (for example in `status.md`) are not IDs.
 - **Registries:**
   - `02-requirements/SRS.md` holds the AREA codes and the next free FR, BR, UC, AC and NFR number per area.
   - `05-planning/README.md` holds the next free PLAN number per area.
@@ -155,7 +163,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 - Before a plan is marked Implemented, every AC it lists appears in at least one passing test (a grep over the test sources).
 
 ## 8. Workflow: document states per stage
-CLAUDE.md maps each stage to its harness tool. This table owns what happens to documents.
+AGENTS.md maps each stage to its harness skill. This table owns what happens to documents.
 
 | Stage | Document change | Gate |
 |---|---|---|
@@ -163,7 +171,7 @@ CLAUDE.md maps each stage to its harness tool. This table owns what happens to d
 | Spec review | Draft → In Review; findings in the Review section, labelled by reviewer | Findings resolved or answered |
 | Spec approval | → Approved | **Gate 1**: Khanh |
 | Planning | Plan: Draft, with "Technical approach (draft)"; new ADRs: Proposed | Spec Approved |
-| Plan review | Plan and its ADRs → In Review / Proposed with findings | Findings resolved |
+| Plan review | Plan → In Review; its ADRs stay Proposed. Findings go in the Review section of the document they concern (plan or ADR); the plan links its ADRs | Findings resolved |
 | Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Khanh |
 | Implementation | Task checkboxes; one PR per task, referencing the plan's issue | Plan Approved |
 | Verification | Evidence recorded in the plan | §7 check passes |

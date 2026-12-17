@@ -36,7 +36,7 @@ One PR per task, referencing the plan's issue. Each task stays within the global
 ## Review
 | Reviewer | Finding | Resolution |
 |---|---|---|
-| requesting-code-review | | |
+| <agent> (<skill>), <date> | | |
 
 ## Docs affected
 <Documents this plan changes, found with the update triggers in docs/README.md §5, or "none" with the reason. Fill it before the plan is marked Implemented.>
