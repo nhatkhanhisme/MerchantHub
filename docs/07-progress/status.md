@@ -4,7 +4,7 @@
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
 | Updated | 2026-12-18 |
-| Latest handoff | [Phase 3 status and handoff](handoffs/2026-12-18-status-and-handoff.md) |
+| Latest handoff | [Phase 3 review record](handoffs/2026-12-18-status-and-handoff-review.md), open; the [Draft handoff](handoffs/2026-12-18-status-and-handoff.md) is closed |
 
 ## Phase
 Foundation and pre-implementation planning. No application code.
@@ -12,10 +12,10 @@ Foundation and pre-implementation planning. No application code.
 ## Active work
 - **Branch:** `docs/status-and-handoff` from `develop` at `2cda222` (Phase 2 squash merge, PR #4). Local only.
 - **Task:** Phase 3, status and handoff rules. Draft, docs only; no plan (docs-only change under `docs/README.md` §8).
-- **Owner:** Claude Code (Draft writer), who stops writing after the Draft commit. Planner: Hermes. Approver: Project Owner.
+- **Owner:** Claude Code (Draft writer), Task Owner and writer; pauses after each commit until the next correction round is assigned. Planner: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `2cda222`; the range runs to the Draft commit, the first commit on the branch.
-- **Working tree:** clean at the Draft commit.
+- **Review base:** `2cda222`. Round 1 reviewed `2cda222..dd94a18` (NOT READY); the correction commit awaits Codex re-review.
+- **Working tree:** clean at the correction commit.
 
 ## Decisions in force
 - **Gates:** Phase 3 returns `AGENTS.md` (v4) and `docs/README.md` (v5) to Draft (Full gate) and `docs/06-engineering/agent-collaboration.md` to Draft (Light gate). Nothing is approved until the Project Owner decides after review.
@@ -49,4 +49,4 @@ None for the PRD and glossary. Deferred technical questions, not blockers for ap
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Codex (Reviewer) reviews `2cda222..<Draft commit>` read-only against the docs checklist (`docs/README.md` §2) and the [handoff](handoffs/2026-12-18-status-and-handoff.md). The writer then records findings and resolutions in that handoff. The Project Owner decides approval. Do not start Phase 4.
+Codex (Reviewer) re-reviews the correction commit read-only against the Round 1 findings in the [review record](handoffs/2026-12-18-status-and-handoff-review.md). The writer appends the outcome there. The Project Owner decides approval. Do not start Phase 4.

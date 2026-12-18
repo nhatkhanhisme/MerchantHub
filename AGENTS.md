@@ -82,7 +82,7 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 | Implementation | `test-driven-development`; `executing-plans` or `subagent-driven-development`; `using-git-worktrees` | Code and tests |
 | Verification | `verification-before-completion`, plus the AC check in `docs/README.md` §7 | Evidence per `docs/README.md` §8 |
 | Code review | tool-specific review (`CLAUDE.md`), or `cross-review` by the other agent; findings handled with `receiving-code-review` | Findings per `docs/06-engineering/agent-collaboration.md` §6 |
-| Handoff | `handoff`, only when switching tools or ending a session with unfinished work | Note in `docs/07-progress/handoffs/` |
+| Handoff | `handoff`, only in the cases in `docs/06-engineering/agent-collaboration.md` §8 | Note in `docs/07-progress/handoffs/` |
 | Finish | `finishing-a-development-branch` | The Project Owner squash-merges into `develop` |
 
 - These output paths override skill defaults. Never write to `docs/superpowers/`.
@@ -92,9 +92,9 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 
 ## 8. Working with another agent
 Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
-- **One writer per branch.** The writer owns the task until it hands off.
-- Task Owner, writer and reviewer are different things: review is read-only and never moves write ownership.
-- Hand off when the next writer or reviewer uses another tool, or a session ends with unfinished work, using `handoff` if available or the manual fallback in §7. Within one tool's review loop, update `status.md` instead; one open handoff per unit. Review another agent's work independently using `cross-review` if available or the manual fallback.
+- **One writer per branch.** Write ownership changes only when the assignment says so.
+- Task Owner, writer and reviewer are different things: read-only review never moves write ownership.
+- Write a handoff or review record only as `docs/06-engineering/agent-collaboration.md` §8 says (a transfer of writing, an unfinished session, or a rule-document review), using `handoff` if available or the manual fallback in §7. Otherwise `status.md` is the record. Review another agent's work independently using `cross-review` if available or the manual fallback.
 - Full protocol: `docs/06-engineering/agent-collaboration.md`.
 
 ## 9. Definition of Done
