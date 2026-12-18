@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Class | Living |
-| State | Open |
+| State | Closed |
 | Date | 2026-12-18 |
 | Branch | `docs/status-and-handoff` from `develop` at `2cda222`, local only |
 | From → to | Claude Code (Draft writer) → Codex (Reviewer) |
@@ -56,6 +56,9 @@ Codex (Reviewer, cross-review), 2026-12-18, `8740cd6..e04a33e` (cumulative `2cda
 Codex (Reviewer, cross-review), 2026-12-18, primary range `e04a33e..bd1d452`, cumulative `2cda222..bd1d452`. Verdict: **READY** (Critical 0, Important 0, Minor 0, Blocked 0); no concrete regression identified. Resolved: all Round 3 findings (effective writer and the six ownership scenarios, evidence provenance, Next instruction, YAML frontmatter), plus Round 1 I1 and I6 and Round 2 R1 and M2. Claude Code (Draft writer) recorded this at the Project Owner's authorization; `AGENTS.md` and `docs/README.md` moved from Draft to In Review with no rule-text change. This is not approval; the record stays open pending the Project Owner's decision.
 
 Verification limits stated by the reviewer: static ownership walkthrough only; no runtime transfer or interruption pilot; no runtime skill discovery test; no project documentation verification command; no application tests.
+
+## Decision
+The Project Owner explicitly approved the complete Phase 3 revision on 2026-12-18 at `49d610b`, reviewed tip `bd1d452`. Full gate: `AGENTS.md` v4, `docs/README.md` v5. Light gate: `agent-collaboration.md` and the two template revisions. Shared skill revision: `handoff`, recorded apart from the Light gate. This record is closed in the commit that records the decision and is not edited afterwards.
 
 ## Verification
 **Round 1 correction tree** (Claude Code, 2026-12-18; at `8740cd6`):

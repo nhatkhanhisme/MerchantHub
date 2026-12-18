@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
+| Status | Approved |
 | Owner | Project Owner |
-| Approved | 2026-12-18 (Phase 2 portable rules), 2026-12-17 (Phase 1 privacy revision) |
+| Approved | 2026-12-18 (Phase 3 status and handoff), 2026-12-18 (Phase 2 portable rules), 2026-12-17 (Phase 1 privacy revision) |
 | Updated | 2026-12-18 |
 
 How Claude Code and Codex share work on MerchantHub without an orchestrator. `AGENTS.md` §8 is the summary; this file owns the protocol. Document rules stay in `docs/README.md`.
