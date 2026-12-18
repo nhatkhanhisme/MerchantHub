@@ -4,17 +4,17 @@
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
 | Updated | 2026-12-18 |
-| Latest handoff | [Phase 2 drafting brief](handoffs/2026-12-17-portable-shared-rules.md) |
+| Latest handoff | [Phase 2 formal review](handoffs/2026-12-18-portable-shared-rules-review.md) |
 
 ## Phase
 Foundation and pre-implementation planning. No application code.
 
 ## Active work
 - **Branch:** `docs/portable-shared-rules` from `develop` at `16520c2` (PR #3). Local only.
-- **Task:** Phase 2 portable shared rules. Local Draft committed after preliminary review; the approved Phase 1 rules remain in force until this revision is approved.
+- **Task:** Phase 2 portable shared rules. Formal review findings addressed; the approved Phase 1 rules remain in force until this revision is approved.
 - **Plan:** docs and workflow guidance only, routed under `docs/README.md` §8.
 - **Owner:** unassigned; the Project Owner assigns the independent Reviewer.
-- **Review base:** `16520c2`; review the committed Phase 2 Draft from this base through the Draft commit.
+- **Review base:** `b86276b`; re-review the committed address-review changes from this base.
 
 ## Phase 1 approval
 PR #3 squash-merged `689204e` into `develop` as `16520c2` after separate authorization. See the [final review](handoffs/2026-12-17-agent-privacy-final-review.md) and [original review and resolutions](handoffs/2026-12-17-agent-privacy-review.md).
@@ -46,8 +46,8 @@ See the [v2 review record](handoffs/2026-12-16-v2-rules-review.md). The Project 
 None for the PRD and glossary. Deferred technical questions, not blockers for approval: backend architecture style (foundation ADR), payment provider (payment-provider ADR), suspended-workspace behaviour (platform admin spec, only if that Could row is built).
 
 ## Pending decisions
-- The Phase 2 Draft requires independent review before approval. Hermes (Reviewer) resolved both Important preliminary findings through re-review; the preliminary review does not replace the committed Draft review.
+- The Phase 2 Draft requires committed-range re-review before approval. Codex (Implementer) implemented the preliminary fixes; Hermes (Reviewer) independently verified both Important resolutions.
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-The Project Owner assigns an independent Reviewer to review the committed Draft against `16520c2`; record findings and resolutions as required by `docs/README.md` §2.
+The Project Owner assigns an independent Reviewer to re-review the committed changes against `b86276b`; record findings and resolutions as required by `docs/README.md` §2.

@@ -177,7 +177,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 | Planning | Plan: Draft, with "Technical approach (draft)"; new ADRs: Proposed | Spec Approved |
 | Plan review | Plan → In Review; its ADRs stay Proposed. Findings go in the Review section of the document they concern (plan or ADR); the plan links its ADRs | Findings resolved |
 | Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Project Owner |
-| Implementation | Task checkboxes; one PR per task, referencing the plan's issue | Plan Approved |
+| Implementation | Task checkboxes and one PR per task referencing the plan's issue; bounded work without a plan follows change-type routing below | Plan Approved, except the bounded cases below |
 | Verification | Evidence recorded in the plan, or the record below for bounded work without a plan | §7 check passes where applicable |
 | Docs sync | Affected documents updated, or "none" stated; status.md updated | Before finish |
 | Finish | Plan and spec statuses per §2 | **Gate 3**: the Project Owner merges |
