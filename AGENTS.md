@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Draft · Version: v3 · Updated: 2026-12-18
+Status: In Review · Version: v3 · Updated: 2026-12-18
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
