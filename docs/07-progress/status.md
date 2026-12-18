@@ -14,11 +14,11 @@ Foundation and pre-implementation planning. No application code.
 - **Task:** Phase 3, status and handoff rules. Draft, docs only; no plan (docs-only change under `docs/README.md` §8).
 - **Owner:** Claude Code (Draft writer), Task Owner and writer; pauses after each commit until the verdict arrives. Planner: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `2cda222`. Round 1 reviewed `2cda222..dd94a18`, Round 2 reviewed `dd94a18..8740cd6`; Round 3 reviewed `8740cd6..e04a33e`; all NOT READY. The Round 3 correction commit awaits Codex re-review.
+- **Review base:** `2cda222`. Round 1 reviewed `2cda222..dd94a18`, Round 2 reviewed `dd94a18..8740cd6`; Round 3 reviewed `8740cd6..e04a33e`; all NOT READY. Round 4 final review of `e04a33e..bd1d452` (cumulative `2cda222..bd1d452`): **READY**, Critical 0, Important 0, Minor 0, Blocked 0 (Codex, 2026-12-18).
 - **Working tree:** clean at the correction commit.
 
 ## Decisions in force
-- **Gates:** Phase 3 returns `AGENTS.md` (v4) and `docs/README.md` (v5) to Draft (Full gate) and `docs/06-engineering/agent-collaboration.md` to Draft (Light gate). Nothing is approved until the Project Owner decides after review.
+- **Gates:** `AGENTS.md` (v4) and `docs/README.md` (v5) are In Review (Full gate); `docs/06-engineering/agent-collaboration.md`, the templates and the skill stay Draft (Light gate). Nothing is approved until the Project Owner decides after review.
 - **B1 (2026-12-18):** current role assignments stay throughout the infrastructure refactor and existing reviews remain valid. The post-refactor split (Hermes orchestrates, reviews and reports; Claude Code plans; Codex implements; the Project Owner decides and approves) is future Phase 5 direction, not active policy. See the [cross-review record](handoffs/2026-12-18-portable-shared-rules-cross-review.md).
 - **B2 (2026-12-18):** during the refactor Hermes may plan, independently review and manage the roadmap when directly assigned. Autonomous worker delegation, scope expansion, permission changes and self-approval remain unauthorized. The orchestration model stays inactive until the refactor is completed, validated and approved.
 
@@ -45,8 +45,8 @@ Foundation and pre-implementation planning. No application code.
 None for the PRD and glossary. Deferred technical questions, not blockers for approval: backend architecture style (foundation ADR), payment provider (payment-provider ADR), suspended-workspace behaviour (platform admin spec, only if that Could row is built).
 
 ## Pending decisions
-- Phase 3 review outcome and approval (Project Owner).
+- Phase 3 approval (Project Owner), pending after the READY verdict.
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Codex (Reviewer) re-reviews the correction commit read-only against the Round 1 to Round 3 findings in the [review record](handoffs/2026-12-18-status-and-handoff-review.md). The writer appends the outcome there. The Project Owner decides approval. Do not start Phase 4.
+The Project Owner decides approval of Phase 3, using the [review record](handoffs/2026-12-18-status-and-handoff-review.md) (open until that decision). Reviewed tip `bd1d452`; the preparation commit after it changes status metadata only. Do not start Phase 4.

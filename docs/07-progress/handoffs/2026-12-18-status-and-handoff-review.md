@@ -52,6 +52,11 @@ Codex (Reviewer, cross-review), 2026-12-18, `8740cd6..e04a33e` (cumulative `2cda
 | Codex (Reviewer, cross-review), 2026-12-18 | Round 3 Minor: the Next section lists a stale subset of finding IDs. | Claude Code (Draft writer): Next points to `status.md` for the current range and next action. |
 | Codex (Reviewer, cross-review), 2026-12-18 | Round 3 Minor: unquoted colon in the `handoff` skill description breaks YAML. | Claude Code (Draft writer): description quoted, wording unchanged; see Verification. |
 
+## Round 4
+Codex (Reviewer, cross-review), 2026-12-18, primary range `e04a33e..bd1d452`, cumulative `2cda222..bd1d452`. Verdict: **READY** (Critical 0, Important 0, Minor 0, Blocked 0); no concrete regression identified. Resolved: all Round 3 findings (effective writer and the six ownership scenarios, evidence provenance, Next instruction, YAML frontmatter), plus Round 1 I1 and I6 and Round 2 R1 and M2. Claude Code (Draft writer) recorded this at the Project Owner's authorization; `AGENTS.md` and `docs/README.md` moved from Draft to In Review with no rule-text change. This is not approval; the record stays open pending the Project Owner's decision.
+
+Verification limits stated by the reviewer: static ownership walkthrough only; no runtime transfer or interruption pilot; no runtime skill discovery test; no project documentation verification command; no application tests.
+
 ## Verification
 **Round 1 correction tree** (Claude Code, 2026-12-18; at `8740cd6`):
 - Start state: branch `docs/status-and-handoff`, HEAD `dd94a18`, empty `git status --short --untracked-files=all`.
