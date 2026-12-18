@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved (v4) |
+| Status | Draft (v5) |
 | Owner | Project Owner |
 | Approved | 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
 | Updated | 2026-12-18 |
@@ -34,7 +34,7 @@ ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resol
 - Changing an Approved document sends it back through its gate. Full: the revision returns to Draft, is committed, gets the agent review, then moves to In Review. Light: back to Draft.
 - **ADR path:** a new ADR is created `Proposed`, which is its Draft state: Proposed does not mean reviewed. Commit it, run the agent review on that commit, and record findings and resolutions in the ADR's own Review section. Only then does the Project Owner accept or reject it.
 - An Accepted ADR is never edited to change its decision. A new ADR with `Supersedes` replaces it, and the Project Owner marks the old one `Superseded by ADR-nnnn`.
-- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. The writer records the findings and resolutions, labelled by reviewer, in a handoff note (`docs/07-progress/handoffs/`) that `status.md` links, before the Project Owner is asked to approve. The approval commit may cite the handoff; its message is not the only record, because commit bodies are lost on a squash merge.
+- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. The writer records the findings and resolutions, labelled by reviewer, in one review-record handoff per unit (`docs/07-progress/handoffs/`), extended each round and linked from `status.md`, before the Project Owner is asked to approve. The approval commit may cite the handoff; its message is not the only record, because commit bodies are lost on a squash merge.
 - Editorial fixes (typos, formatting, broken links; no change in meaning) to an Approved document, including an Accepted ADR, need no new approval. Use a separate commit prefixed `docs(editorial):` and mention it in the session report.
 - A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through the Project Owner's merge.
 

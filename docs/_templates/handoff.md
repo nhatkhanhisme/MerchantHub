@@ -13,6 +13,8 @@ Record decisions in their owning document, not here. Delete this comment.
 | Branch | `<branch>` (from `develop`, <pushed or not>) |
 | From → to | <tool and role> → <tool and role, or "next session"> |
 | Role requested | <Implementer / Reviewer / Tester / Planner> |
+| Base / HEAD | `<base commit>` / `<HEAD at handoff>` |
+| Working tree | <clean, or each uncommitted path as staged, unstaged or untracked, and who owns it> |
 | Status snapshot | [status.md](../status.md) |
 
 ## Objective

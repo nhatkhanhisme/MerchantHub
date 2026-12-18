@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Approved · Version: v3 · Updated: 2026-12-18
+Status: Draft · Version: v4 · Updated: 2026-12-18
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
@@ -14,7 +14,7 @@ Shared entry point for every AI coding agent. Codex reads this file natively; Cl
 
 ## 2. Context loading
 Read only what the task needs.
-1. Always: this file and `docs/07-progress/status.md` (owner, review base, next action). Read the latest handoff only if `status.md` links one for the current task; it is history, and `status.md` wins on any conflict.
+1. Always: this file and `docs/07-progress/status.md` (owner, review base, next action). In a session that did not create the branch state, run the recovery check in `docs/06-engineering/agent-collaboration.md` §9 before writing. Read the latest handoff only if `status.md` links one for the current task; it is history, and `status.md` wins on any conflict.
 2. Then by task type:
    - docs work: `docs/README.md`
    - feature work: the feature spec, the architecture docs and ADRs it links, the plan
@@ -93,7 +93,8 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 ## 8. Working with another agent
 Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
 - **One writer per branch.** The writer owns the task until it hands off.
-- Hand off when switching tools or ending a session with unfinished work, using `handoff` if available or the manual fallback in §7. Within a review loop, update the Owner line in `status.md` instead. Review another agent's work independently using `cross-review` if available or the manual fallback.
+- Task Owner, writer and reviewer are different things: review is read-only and never moves write ownership.
+- Hand off when the next writer or reviewer uses another tool, or a session ends with unfinished work, using `handoff` if available or the manual fallback in §7. Within one tool's review loop, update `status.md` instead; one open handoff per unit. Review another agent's work independently using `cross-review` if available or the manual fallback.
 - Full protocol: `docs/06-engineering/agent-collaboration.md`.
 
 ## 9. Definition of Done
