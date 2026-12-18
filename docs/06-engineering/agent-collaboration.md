@@ -13,7 +13,7 @@ How Claude Code and Codex share work on MerchantHub without an orchestrator. `AG
 - **The Project Owner coordinates assignments.** Agents never call, message or wait on each other. Work moves between them only through git-tracked files that the Project Owner points the next agent to.
 - **Roles belong to tasks, not tools.** Either agent can take any role.
 - **One writer per branch.** Exactly one agent session writes to a branch at a time. Write ownership changes hands only when the Project Owner's assignment says so.
-- **Three separate things.** The *Task Owner* is responsible for the task and stays the same through read-only review (`status.md` Owner line). The *writer* is the one session that may write; it is the Task Owner unless the assignment names another. A *reviewer* reads a committed range independently and changes nothing in it. Review never moves write ownership: the writer pauses on the reviewed range and resumes corrections when the Project Owner assigns the correction round, with no status change unless the writer differs from the Task Owner. A reviewer writes only where §6 has it record findings, in a commit the assignment authorizes; the Owner line then names it as writer until it hands the branch back.
+- **Three separate things.** The *Task Owner* is responsible for the task and stays the same through read-only review (`status.md` Owner line). The *writer* is the one session that may write; it is the Task Owner unless the assignment names another. A *reviewer* reads a pinned range independently and does not commit. An assigned reviewer starts from the Reviewer line and the Review base in `status.md`, without becoming Task Owner or writer. Review never moves write ownership: the writer pauses on the reviewed range and resumes authorized corrections when the verdict arrives, under the task's existing authorization and with no new assignment per round. A `Writer` line in `status.md` appears only when writing explicitly transfers. Commit authorization stays explicit.
 - **Files over chat.** Anything the next agent needs is in `status.md`, a handoff (when one is written), the plan or a document's Review section. Chat history does not carry over.
 
 ## 2. Roles
@@ -21,7 +21,7 @@ How Claude Code and Codex share work on MerchantHub without an orchestrator. `AG
 |---|---|---|---|
 | Planner | Spec, plan, ADR drafts with the workflow skills (`AGENTS.md` §7) | Docs on its own branch | Application code |
 | Implementer | Assigned documentation or application tasks, following `AGENTS.md` §§4, 7 and routing in `docs/README.md` §8 | In-scope docs, code, tests and evidence | Expand the authorized scope |
-| Reviewer | Independent review of a finished, committed unit | Review record only where §6 assigns it | Edit code or fix findings |
+| Reviewer | Independent review of a pinned, committed range | No commits; reports findings or enters them in an authorized Review section for the writer to commit (§6) | Edit code or fix findings |
 | Tester | Runs and extends tests against the ACs | Tests and evidence | Change production code to make a test pass |
 
 One agent may hold several roles in sequence. Implementer and Reviewer of the same unit are always different sessions, preferably different tools.
@@ -33,25 +33,25 @@ One agent may hold several roles in sequence. Implementer and Reviewer of the sa
 | 2. Claim | The agent records itself as owner | `status.md` → Active work → Owner |
 | 3. Work | Owner, following `AGENTS.md` §§4, 7 | Routine checks and in-scope corrections within task authorization; one concern per authorized commit, with a separate "address review" commit per round |
 | 4. Pass on | Owner commits the unit, records the reviewer and the review base in `status.md`, then pauses writing on that range | `status.md` change in the same commit as the work |
-| 5. Review | Another agent reviews the committed range read-only using `cross-review` or the manual fallback in `AGENTS.md` §7 | Findings recorded per §6, verdict in chat |
-| 6. Revise | The Task Owner resumes as writer when the correction round is assigned and handles findings per `AGENTS.md` §7 | Verified fixes, independent re-review where required, or a recorded push-back |
+| 5. Review | Another agent reviews the pinned range read-only, starting from the Reviewer line, using `cross-review` or the manual fallback in `AGENTS.md` §7 | Findings reported per §6, verdict in chat |
+| 6. Revise | The writer carries the findings into Git per §6, then handles them per `AGENTS.md` §7 | Verified fixes, independent re-review where required, or a recorded push-back |
 | 7. Validate | Implementer or Tester: tests, AC check (`docs/README.md` §7) | Evidence in the plan or planless record (`docs/README.md` §8) |
 | 8. Complete | The Project Owner approves and squash-merges into `develop` | Status changes per `docs/README.md` §2 |
 
 Steps 4 to 6 repeat until the reviewer's verdict is "ready" or the Project Owner decides. A handoff is written only in the cases in §8; otherwise `status.md` is the record. Any handoff goes in the same commit as the work.
 
 ## 4. Avoiding conflicts
-- **Default is sequential:** one active agent; the other waits until the Owner line in `status.md` names it (and for a handoff when tools are switched).
+- **Default is sequential:** one writer at a time. An assigned reviewer starts from the Reviewer line and Review base in `status.md`, with no handoff. Any other agent waits until the Owner or Writer line names it (a transfer of writing follows §8).
 - **Parallel work** needs: the Project Owner's go-ahead, one branch and one git worktree per agent (`using-git-worktrees`, under `.worktrees/`), and disjoint file areas named in each claim.
 - **Never parallel:** registries (`docs/README.md` §6), `status.md` (only the agent working in the main checkout edits it), the same plan, or the same migration folder.
 - **Before writing,** run the recovery check in §9.
 - **Never** reset, stash, rebase or overwrite another agent's changes.
 
 ## 5. Handoff content
-When a handoff is written (switching tools, or a session ending with unfinished work), use the `handoff` skill if available or fill `docs/_templates/handoff.md` manually. A handoff must give: objective, scope, from/to agent and the role requested, technical decisions (links to their owning documents), files changed, verification run and results, open problems, and the next step with its stop point. A claim that was not verified is marked `[Assumption]`.
+When a handoff or review record is written (§8), use the `handoff` skill if available or fill `docs/_templates/handoff.md` manually. A handoff must give: objective, scope, from/to agent and the role requested, technical decisions (links to their owning documents), files changed, verification run and results, open problems, and the next step with its stop point. A claim that was not verified is marked `[Assumption]`.
 
 ## 6. Review records
-Findings go as rows in the Review table (`| Reviewer | Finding | Resolution |`) of the document that owns the work (the plan for code; the spec, PRD, SRS, plan or ADR for docs). For bounded work without a plan, use the tracked record in `docs/README.md` §8 for findings, resolutions and verification evidence. A plan review that covers ADRs puts each finding in the Review table of the document it concerns; the plan links its ADRs. Rule documents (`docs/README.md`, `AGENTS.md`, `CLAUDE.md`, this file) have no Review section: they are reviewed in chat at the Project Owner's request, and the record follows `docs/README.md` §2: one review record per unit (§8). Reviewer: `<tool> (<role>, <skill or manual>), <date>`. Finding: severity (`Critical`, `Important`, `Minor`, or `Blocked: Project Owner` for a gap only the Project Owner can close), location (`path:line`), the problem and a suggested fix. The implementer fills Resolution.
+Findings go as rows in the Review table (`| Reviewer | Finding | Resolution |`) of the document that owns the work (the plan for code; the spec, PRD, SRS, plan or ADR for docs). For bounded work without a plan, use the tracked record in `docs/README.md` §8 for findings, resolutions and verification evidence. A plan review that covers ADRs puts each finding in the Review table of the document it concerns; the plan links its ADRs. Rule documents (`docs/README.md`, `AGENTS.md`, `CLAUDE.md`, this file) have no Review section: they are reviewed in chat at the Project Owner's request, and the record follows `docs/README.md` §2: one review record per unit (§8). Reviewers do not commit: a reviewer reports findings, or enters them in a Review section the assignment authorizes without committing, and the writer commits them unchanged, attributed to the reviewer. Reviewer: `<tool> (<role>, <skill or manual>), <date>`. Finding: severity (`Critical`, `Important`, `Minor`, or `Blocked: Project Owner` for a gap only the Project Owner can close), location (`path:line`), the problem and a suggested fix. The implementer fills Resolution.
 
 ## 7. What lives where
 | Information | Lives in | Tracked |
@@ -66,15 +66,15 @@ A closed handoff is history and is never edited again (§8). Decisions found in 
 
 ## 8. Handoffs and review records
 Write one only in the cases below; otherwise `status.md` is the record.
-- **Operational handoff:** a new dated file (suffix `-2` if the name exists) for a transfer of writing or an unfinished session. It closes when its next step is done, which is when `status.md` stops linking it.
-- **Review record:** one file per reviewable unit under rule-document review (§6). It opens with the Draft commit and closes at the Project Owner's decision. While open, the writer appends one labelled section per round (reviewer, date, range, verdict, findings, resolutions, evidence) and removes nothing. A closed file is never edited.
+- **Operational handoff:** a new dated file (suffix `-2` if the name exists) for a transfer of writing or an unfinished session. It closes in the commit that completes its next step, which sets State to Closed and removes the `status.md` link.
+- **Review record:** one file per reviewable unit under rule-document review (§6). It opens with the Draft commit and closes in the commit that records the Project Owner's decision, which sets State to Closed. While open, the writer appends one labelled section per round (reviewer, date, range, verdict, findings, resolutions, evidence) and removes nothing. A closed file is never edited.
 
 | Situation | Record |
 |---|---|
 | Tool switch where the recipient takes over writing, or a session ends unfinished | New operational handoff |
 | The same, inside an open review record | Append to that record; no new file |
-| Read-only review of a unit with a Review section or plan, either tool | None: `status.md` Reviewer and Review base; findings per §6 |
-| Rule-document review, either tool | Review record |
+| Read-only review alone, either tool | None: `status.md` Reviewer and Review base; findings per §6 |
+| Rule-document review, either tool, read-only or not | Review record, always. A transfer or unfinished session during it is appended there |
 
 A handoff and its `status.md` change go in the work's commit. The assignment's commit authorization covers them; push and GitHub writes need their own approval (`AGENTS.md` §4). A transferring writer stops after that commit; a writer awaiting review pauses (§1). The Project Owner says "Continue from the latest handoff"; the next agent loads context per `AGENTS.md` §2, runs §9, and changes the Owner line only if it took over writing.
 

@@ -93,7 +93,7 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 ## 8. Working with another agent
 Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
 - **One writer per branch.** Write ownership changes only when the assignment says so.
-- Task Owner, writer and reviewer are different things: read-only review never moves write ownership.
+- Task Owner, writer and reviewer are different things. A reviewer starts from the Reviewer line and Review base in `status.md`, does not commit, and never moves write ownership.
 - Write a handoff or review record only as `docs/06-engineering/agent-collaboration.md` §8 says (a transfer of writing, an unfinished session, or a rule-document review), using `handoff` if available or the manual fallback in §7. Otherwise `status.md` is the record. Review another agent's work independently using `cross-review` if available or the manual fallback.
 - Full protocol: `docs/06-engineering/agent-collaboration.md`.
 

@@ -12,9 +12,9 @@ Foundation and pre-implementation planning. No application code.
 ## Active work
 - **Branch:** `docs/status-and-handoff` from `develop` at `2cda222` (Phase 2 squash merge, PR #4). Local only.
 - **Task:** Phase 3, status and handoff rules. Draft, docs only; no plan (docs-only change under `docs/README.md` §8).
-- **Owner:** Claude Code (Draft writer), Task Owner and writer; pauses after each commit until the next correction round is assigned. Planner: Hermes. Approver: Project Owner.
+- **Owner:** Claude Code (Draft writer), Task Owner and writer; pauses after each commit until the verdict arrives. Planner: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `2cda222`. Round 1 reviewed `2cda222..dd94a18` (NOT READY); the correction commit awaits Codex re-review.
+- **Review base:** `2cda222`. Round 1 reviewed `2cda222..dd94a18`, Round 2 reviewed `dd94a18..8740cd6`; both NOT READY. The Round 2 correction commit awaits Codex re-review.
 - **Working tree:** clean at the correction commit.
 
 ## Decisions in force
@@ -49,4 +49,4 @@ None for the PRD and glossary. Deferred technical questions, not blockers for ap
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Codex (Reviewer) re-reviews the correction commit read-only against the Round 1 findings in the [review record](handoffs/2026-12-18-status-and-handoff-review.md). The writer appends the outcome there. The Project Owner decides approval. Do not start Phase 4.
+Codex (Reviewer) re-reviews the correction commit read-only against the Round 1 and Round 2 findings in the [review record](handoffs/2026-12-18-status-and-handoff-review.md). The writer appends the outcome there. The Project Owner decides approval. Do not start Phase 4.
