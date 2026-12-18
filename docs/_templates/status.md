@@ -19,9 +19,9 @@ Delete this comment.
 - **Branch:** `<branch>`, created from `develop`. <Pushed or not; merge state.>
 - **Task:** <TASK-ID or short description>.
 - **Plan:** <link to plan and its GitHub issue, or "none" with the reason>.
-- **Owner:** <Task Owner, who is also the writer unless this line names another, or "none"> (`docs/06-engineering/agent-collaboration.md`).
+- **Owner:** <Task Owner, or "none"> (`docs/06-engineering/agent-collaboration.md`).
 - **Reviewer:** <agent, read-only, starts from this line and the review base, or "none">.
-- **Writer:** <only when writing explicitly transferred; otherwise omit>.
+- **Writer:** <optional writing override; omit while writing is with the Owner. Effective writer = Writer if present, otherwise Owner>.
 - **Review base:** <commit or range under review and what the review covered, or "none">.
 - **Working tree:** <clean, or the known uncommitted paths and their owner>.
 

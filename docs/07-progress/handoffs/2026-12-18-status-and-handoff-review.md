@@ -8,7 +8,7 @@
 | Branch | `docs/status-and-handoff` from `develop` at `2cda222`, local only |
 | From → to | Claude Code (Draft writer) → Codex (Reviewer) |
 | Role requested | Reviewer: independent read-only re-review |
-| Base / HEAD | `2cda222` / the Round 2 correction commit (parent `8740cd6`) |
+| Base / HEAD | `2cda222` / the Round 3 correction commit (parent `e04a33e`) |
 | Working tree | Clean at the correction commit |
 | Status snapshot | [status.md](../status.md) |
 
@@ -42,6 +42,16 @@ Codex (Reviewer, cross-review), 2026-12-18, `dd94a18..8740cd6` (cumulative `2cda
 | Codex (Reviewer, cross-review), 2026-12-18 | Round 2 M1 Minor: skill closure text ignores the two closure conditions. | Claude Code (Draft writer): skill step 5 and §8 define both; State is set in the closing commit. |
 | Codex (Reviewer, cross-review), 2026-12-18 | Round 2 M2 Minor (residual I6): original Draft verification not recovered. | Claude Code (Draft writer): recorded below as Hermes's retrospective verification. |
 
+## Round 3
+Codex (Reviewer, cross-review), 2026-12-18, `8740cd6..e04a33e` (cumulative `2cda222..e04a33e`). Original verdict: **NOT READY** (Critical 0, Important 1, Minor 3, Blocked 0). Round 2 state: N1, N2, N3, Round 2 M1 resolved; R1 and Round 2 M2 partial; Round 1 I3 resolved, I1 and I6 partial. Hermes (Planner) verified all four findings.
+
+| Reviewer | Finding | Resolution |
+|---|---|---|
+| Codex (Reviewer, cross-review), 2026-12-18 | Round 3 R1 Important: Writer exists, but other steps still change Owner on transfer or let Owner and Writer both write. | Claude Code (Draft writer): one canonical rule in `agent-collaboration.md` §1 (effective writer = Writer if present, otherwise Owner). §3 steps 2, 3, 4, 6, §4, §8 and §9 step 5, `AGENTS.md` §8, the status template and skill steps 4 and 5 use it. A transfer sets Writer, not Owner. |
+| Codex (Reviewer, cross-review), 2026-12-18 | Round 3 Minor: provenance of the original Draft evidence is unclear. | Claude Code (Draft writer): Verification now separates the chat-relayed original report (raw outputs not recovered) from Hermes's reproduction. |
+| Codex (Reviewer, cross-review), 2026-12-18 | Round 3 Minor: the Next section lists a stale subset of finding IDs. | Claude Code (Draft writer): Next points to `status.md` for the current range and next action. |
+| Codex (Reviewer, cross-review), 2026-12-18 | Round 3 Minor: unquoted colon in the `handoff` skill description breaks YAML. | Claude Code (Draft writer): description quoted, wording unchanged; see Verification. |
+
 ## Verification
 **Round 1 correction tree** (Claude Code, 2026-12-18; at `8740cd6`):
 - Start state: branch `docs/status-and-handoff`, HEAD `dd94a18`, empty `git status --short --untracked-files=all`.
@@ -52,12 +62,16 @@ Codex (Reviewer, cross-review), 2026-12-18, `dd94a18..8740cd6` (cumulative `2cda
 - Scenario walkthrough by reading, not execution: fresh-session recovery, cross-tool transfer, same-tool review, read-only review, unfinished session, post-merge stale handoff, rule-document review evidence, dirty tree (staged, unstaged, untracked), missing skill, B1/B2/F1-F8 preservation. Result: each maps to one row or step in `agent-collaboration.md` §8 or §9.
 - Not run: any scripted scenario test (none exists); independent re-review (Codex, pending).
 
-**Retrospective, original Draft at `dd94a18`** (Hermes, Planner; not run by the writer session): `git diff --check 2cda222..dd94a18` exit 0; eight files, +117/-49; all ten status and handoff relative links resolve; largest changed file `docs/README.md`, 222 lines; no project documentation verification command; no application tests and no runtime scenario pilot.
+**Provenance of the original Draft evidence:** the original writer's completion report was relayed through chat; its raw command outputs were not preserved as tracked evidence and are not recovered here. The next item is a reproduction, not that original output.
+
+**Retrospective reproduction, committed Draft at `dd94a18`** (Hermes, Planner; not run by the writer session): `git diff --check 2cda222..dd94a18` exit 0; eight files, +117/-49; all ten status and handoff relative links resolve; largest changed file `docs/README.md`, 222 lines; no project documentation verification command; no application tests and no runtime scenario pilot.
 
 **Round 2 correction tree** (Claude Code, 2026-12-18; start state HEAD `8740cd6`, clean tree): `git diff --check` no output; relative links in the five edited linked documents all resolve; only authorized paths changed; no file over 500 lines (`docs/README.md` 222); grep for "switching tools" wording found none. Walkthrough by reading, not execution: cross-tool read-only spec review (no record), same-tool rule-document review (record), findings reaching Git without reviewer commits, writer resuming corrections, operational handoff closure, record closure after the decision. Not run: scripted scenarios (none exist) and Codex re-review (pending).
 
+**Round 3 correction tree** (Claude Code, 2026-12-18; start state HEAD `e04a33e`, clean tree). Executed: `git diff --check` no output; relative links in the edited linked documents resolve; only authorized paths changed; no file over 500 lines; `/usr/bin/python3` PyYAML 6.0.5 rejects the skill frontmatter at `e04a33e` and parses the edited one, with `name` = `handoff` and a nonempty string `description` of unchanged wording; grep of Owner references found no step that authorizes writing from Owner alone. Static walkthrough only (not executed): the six-case ownership matrix against `agent-collaboration.md` §§1, 3, 4, 8, 9, the skill and the status template: (1) A writes; (2) B alone writes; (3) read-only review by C changes neither field and A cannot write; (4) returning writing removes Writer; (5) no Owner and no Writer means no writing; (6) recovery names B. Limits: runtime skill discovery not tested; Codex re-review pending.
+
 ## Next
-- Re-review the correction commit against I1–I6 and M1–M2. Stop at the verdict; the writer appends it.
+- Re-review per `status.md` (current review range and next action). Stop at the verdict; the writer appends it.
 - Out of scope: Phase 4, orchestration, permissions, historical rewrites.
 
 ## Open items

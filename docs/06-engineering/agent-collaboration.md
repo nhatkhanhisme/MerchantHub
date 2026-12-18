@@ -12,8 +12,8 @@ How Claude Code and Codex share work on MerchantHub without an orchestrator. `AG
 ## 1. Principles
 - **The Project Owner coordinates assignments.** Agents never call, message or wait on each other. Work moves between them only through git-tracked files that the Project Owner points the next agent to.
 - **Roles belong to tasks, not tools.** Either agent can take any role.
-- **One writer per branch.** Exactly one agent session writes to a branch at a time. Write ownership changes hands only when the Project Owner's assignment says so.
-- **Three separate things.** The *Task Owner* is responsible for the task and stays the same through read-only review (`status.md` Owner line). The *writer* is the one session that may write; it is the Task Owner unless the assignment names another. A *reviewer* reads a pinned range independently and does not commit. An assigned reviewer starts from the Reviewer line and the Review base in `status.md`, without becoming Task Owner or writer. Review never moves write ownership: the writer pauses on the reviewed range and resumes authorized corrections when the verdict arrives, under the task's existing authorization and with no new assignment per round. A `Writer` line in `status.md` appears only when writing explicitly transfers. Commit authorization stays explicit.
+- **One writer per branch.** Exactly one agent session writes to a branch at a time. Writing changes hands only when the Project Owner's assignment says so, by setting Writer (below).
+- **Three separate things.** The *Task Owner* (`status.md` Owner line) is responsible for the task and changes only when an assignment reassigns that responsibility. The optional *Writer* line is an explicit writing override. **Effective writer = Writer if present, otherwise Owner; with neither, nobody writes.** Only the effective writer writes, within the existing authorization; commit authorization stays explicit. A writing transfer sets Writer, not Owner; returning writing to the Owner removes Writer. A *reviewer* reads a pinned range independently, does not commit, starts from the Reviewer line and Review base in `status.md`, and changes neither Owner nor Writer. During review the effective writer pauses on the reviewed range and resumes authorized corrections when the verdict arrives, with no new assignment per round.
 - **Files over chat.** Anything the next agent needs is in `status.md`, a handoff (when one is written), the plan or a document's Review section. Chat history does not carry over.
 
 ## 2. Roles
@@ -30,18 +30,18 @@ One agent may hold several roles in sequence. Implementer and Reviewer of the sa
 | Step | Who | Artifact |
 |---|---|---|
 | 1. Assign | The Project Owner assigns the task, the role and the agent | Prompt to the agent |
-| 2. Claim | The agent records itself as owner | `status.md` → Active work → Owner |
-| 3. Work | Owner, following `AGENTS.md` §§4, 7 | Routine checks and in-scope corrections within task authorization; one concern per authorized commit, with a separate "address review" commit per round |
-| 4. Pass on | Owner commits the unit, records the reviewer and the review base in `status.md`, then pauses writing on that range | `status.md` change in the same commit as the work |
+| 2. Claim | The agent records itself as Task Owner, and so as effective writer while Writer is absent | `status.md` → Active work → Owner |
+| 3. Work | The effective writer, following `AGENTS.md` §§4, 7 | Routine checks and in-scope corrections within task authorization; one concern per authorized commit, with a separate "address review" commit per round |
+| 4. Pass on | The effective writer commits the unit, records the reviewer and the review base in `status.md`, then pauses writing on that range | `status.md` change in the same commit as the work |
 | 5. Review | Another agent reviews the pinned range read-only, starting from the Reviewer line, using `cross-review` or the manual fallback in `AGENTS.md` §7 | Findings reported per §6, verdict in chat |
-| 6. Revise | The writer carries the findings into Git per §6, then handles them per `AGENTS.md` §7 | Verified fixes, independent re-review where required, or a recorded push-back |
+| 6. Revise | The effective writer carries the findings into Git per §6, then handles them per `AGENTS.md` §7 | Verified fixes, independent re-review where required, or a recorded push-back |
 | 7. Validate | Implementer or Tester: tests, AC check (`docs/README.md` §7) | Evidence in the plan or planless record (`docs/README.md` §8) |
 | 8. Complete | The Project Owner approves and squash-merges into `develop` | Status changes per `docs/README.md` §2 |
 
 Steps 4 to 6 repeat until the reviewer's verdict is "ready" or the Project Owner decides. A handoff is written only in the cases in §8; otherwise `status.md` is the record. Any handoff goes in the same commit as the work.
 
 ## 4. Avoiding conflicts
-- **Default is sequential:** one writer at a time. An assigned reviewer starts from the Reviewer line and Review base in `status.md`, with no handoff. Any other agent waits until the Owner or Writer line names it (a transfer of writing follows §8).
+- **Default is sequential:** one writer at a time. An assigned reviewer starts from the Reviewer line and Review base in `status.md`, with no handoff. Any other agent waits until it is the effective writer (§1; a transfer of writing follows §8).
 - **Parallel work** needs: the Project Owner's go-ahead, one branch and one git worktree per agent (`using-git-worktrees`, under `.worktrees/`), and disjoint file areas named in each claim.
 - **Never parallel:** registries (`docs/README.md` §6), `status.md` (only the agent working in the main checkout edits it), the same plan, or the same migration folder.
 - **Before writing,** run the recovery check in §9.
@@ -76,7 +76,7 @@ Write one only in the cases below; otherwise `status.md` is the record.
 | Read-only review alone, either tool | None: `status.md` Reviewer and Review base; findings per §6 |
 | Rule-document review, either tool, read-only or not | Review record, always. A transfer or unfinished session during it is appended there |
 
-A handoff and its `status.md` change go in the work's commit. The assignment's commit authorization covers them; push and GitHub writes need their own approval (`AGENTS.md` §4). A transferring writer stops after that commit; a writer awaiting review pauses (§1). The Project Owner says "Continue from the latest handoff"; the next agent loads context per `AGENTS.md` §2, runs §9, and changes the Owner line only if it took over writing.
+A handoff and its `status.md` change go in the work's commit. The assignment's commit authorization covers them; push and GitHub writes need their own approval (`AGENTS.md` §4). A transferring writer stops after that commit; an effective writer awaiting review pauses (§1). The Project Owner says "Continue from the latest handoff"; the next agent loads context per `AGENTS.md` §2, runs §9, and sets Writer if it took over writing (removing it when writing returns to the Owner). Owner changes only if the assignment reassigns the task.
 
 ## 9. Recovery check
 Run it in every session that did not create the current branch state.
@@ -84,4 +84,4 @@ Run it in every session that did not create the current branch state.
 2. Classify the records first. A handoff is valid only while its branch and base match; `status.md` wins on conflict. If the recorded branch was squash-merged, its commits are not on `develop`: confirm by PR number or `git log develop`, compare content with `git diff <branch-tip> develop -- <paths>`, take the new `develop` commit as base and do not resume the merged branch.
 3. A mismatch that step 2 does not explain: stop and ask.
 4. Uncommitted work is known only if the assignment, `status.md` or the handoff names its paths. Preserve it, staged, unstaged and untracked alike; never reset, stash, clean or overwrite it. Inspect read-only: `git diff --cached` and `git diff` for tracked changes; for a known untracked path, read the file itself or use `git diff --no-index /dev/null <path>`. Never stage to inspect. Never open `.env` files, credentials or ignored local data (`AGENTS.md` §4); name the path only. Any other path: stop and ask.
-5. No handoff after an interruption: the Owner line is the claim. Rebuild from `git log` and the diffs, mark gaps `[Assumption]`, and have the Project Owner confirm a stale claim before taking over.
+5. No handoff after an interruption: the effective writer in `status.md` (Writer if present, otherwise Owner) holds the claim. Rebuild from `git log` and the diffs, mark gaps `[Assumption]`, and have the Project Owner confirm a stale claim before taking over.
