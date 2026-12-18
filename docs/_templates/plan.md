@@ -26,7 +26,7 @@ Mark non-approved content with fact markers (docs/README.md §1). Delete this co
 <Moved from the spec's "Notes for planning", then refined. Name the files, modules and migrations touched.>
 
 ## Tasks
-One PR per task, referencing the plan's issue. Each task stays within the global change-size limits.
+One PR per task, referencing the plan's issue. Follow the shared limits in `AGENTS.md` §4.
 
 - [ ] **TASK-<AREA>-<nn>-01:** <task>. ACs: AC-<AREA>-01. Tests first.
 
