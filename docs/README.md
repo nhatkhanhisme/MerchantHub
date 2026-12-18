@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved (v4) |
+| Status | Approved (v5) |
 | Owner | Project Owner |
-| Approved | 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
+| Approved | 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
 | Updated | 2026-12-18 |
 | Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with the Project Owner's answers |
 
@@ -34,7 +34,7 @@ ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resol
 - Changing an Approved document sends it back through its gate. Full: the revision returns to Draft, is committed, gets the agent review, then moves to In Review. Light: back to Draft.
 - **ADR path:** a new ADR is created `Proposed`, which is its Draft state: Proposed does not mean reviewed. Commit it, run the agent review on that commit, and record findings and resolutions in the ADR's own Review section. Only then does the Project Owner accept or reject it.
 - An Accepted ADR is never edited to change its decision. A new ADR with `Supersedes` replaces it, and the Project Owner marks the old one `Superseded by ADR-nnnn`.
-- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. The writer records the findings and resolutions, labelled by reviewer, in a handoff note (`docs/07-progress/handoffs/`) that `status.md` links, before the Project Owner is asked to approve. The approval commit may cite the handoff; its message is not the only record, because commit bodies are lost on a squash merge.
+- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. In order: the writer records the findings and resolutions, labelled by reviewer, in one review record per unit (`docs/07-progress/handoffs/`), appended each round and linked from `status.md`; that evidence is committed before the Project Owner is asked to approve; the Project Owner decides; the record is closed in the commit that records the decision. The approval commit may cite the record; its message is not the only record, because commit bodies are lost on a squash merge.
 - Editorial fixes (typos, formatting, broken links; no change in meaning) to an Approved document, including an Accepted ADR, need no new approval. Use a separate commit prefixed `docs(editorial):` and mention it in the session report.
 - A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through the Project Owner's merge.
 
@@ -86,7 +86,7 @@ docs/
     deployment.md                           Conditional  trigger: hosting ADR accepted
   07-progress/
     status.md                               Now          current snapshot and resume point
-    handoffs/YYYY-MM-DD-<topic>.md          On demand    trigger: a session ends with unfinished work
+    handoffs/YYYY-MM-DD-<topic>.md          On demand    trigger: transfer of writing, unfinished session or rule-document review
     reviews/YYYY-MM-DD-<topic>.md           On demand    evidence and review record for bounded work without a plan (§8)
   08-research/
     evaluations/<topic>.md                  On demand    trigger: a non-trivial comparison feeds an ADR
@@ -125,7 +125,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | 06-engineering/* | Engineering conventions | ADRs, security-model | Implementation, review | Convention change | Light |
 | _templates/ | Document templates | README, AGENTS.md | All authors | Document type or rule change | Light |
 | status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
-| handoffs/*.md | Session narrative | status | Next session | Session ends unfinished | Living |
+| handoffs/*.md | Session narrative | status | Next session | Transfer, unfinished session or rule review | Living |
 | reviews/*.md | Planless bounded work: verification and review record | issue, AC if applicable | Reviewers, Project Owner | Bounded work without a plan | Living |
 | 08-research/* | Evidence with sources | — | ADRs, specs | Research done | Living |
 
