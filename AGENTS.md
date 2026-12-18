@@ -81,7 +81,7 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 | Plan review | `requesting-code-review` or `cross-review` by the other agent, on the plan and its ADRs | Findings in the Review section of the document they concern (plan or ADR) |
 | Implementation | `test-driven-development`; `executing-plans` or `subagent-driven-development`; `using-git-worktrees` | Code and tests |
 | Verification | `verification-before-completion`, plus the AC check in `docs/README.md` §7 | Evidence per `docs/README.md` §8 |
-| Code review | tool-specific review (`CLAUDE.md`), or `cross-review` by the other agent; findings handled with `receiving-code-review` | Findings per `docs/README.md` §8 |
+| Code review | tool-specific review (`CLAUDE.md`), or `cross-review` by the other agent; findings handled with `receiving-code-review` | Findings per `docs/06-engineering/agent-collaboration.md` §6 |
 | Handoff | `handoff`, only when switching tools or ending a session with unfinished work | Note in `docs/07-progress/handoffs/` |
 | Finish | `finishing-a-development-branch` | The Project Owner squash-merges into `develop` |
 

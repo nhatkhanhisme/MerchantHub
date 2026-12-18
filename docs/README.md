@@ -177,7 +177,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 | Planning | Plan: Draft, with "Technical approach (draft)"; new ADRs: Proposed | Spec Approved |
 | Plan review | Plan → In Review; its ADRs stay Proposed. Findings go in the Review section of the document they concern (plan or ADR); the plan links its ADRs | Findings resolved |
 | Plan approval | Plan → Approved; each listed ADR accepted explicitly | **Gate 2**: Project Owner |
-| Implementation | Task checkboxes and one PR per task referencing the plan's issue; bounded work without a plan follows change-type routing below | Plan Approved, except the bounded cases below |
+| Implementation | Task checkboxes and one PR per task referencing the plan's issue; bounded AC fixes and behaviour-preserving refactors follow routing below | Plan Approved, except the two cases below |
 | Verification | Evidence recorded in the plan, or the record below for bounded work without a plan | §7 check passes where applicable |
 | Docs sync | Affected documents updated, or "none" stated; status.md updated | Before finish |
 | Finish | Plan and spec statuses per §2 | **Gate 3**: the Project Owner merges |
@@ -197,7 +197,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 | Architecture decision outside a plan | ADR | Full |
 | Docs-only change | per the document's gate class | per class |
 
-The plan exceptions do not cover sensitive changes, new behaviour or architectural risk. Other application changes require an Approved plan. Follow the limits and stop conditions in `AGENTS.md` §4; an undecided refactor boundary is referred to the Project Owner. Issue and integration requirements still apply; GitHub writes require authorization.
+The only implementation-plan exceptions are bounded fixes restoring an Approved AC and bounded refactors preserving behaviour, public contracts, schema and security without new dependencies. They do not cover sensitive changes, new behaviour or architectural risk. Other application changes require an Approved plan. Follow the limits and stop conditions in `AGENTS.md` §4; an undecided refactor boundary is referred to the Project Owner. Issue and integration requirements still apply; GitHub writes require authorization.
 
 For bounded work without a plan, create a tracked Living record at `docs/07-progress/reviews/YYYY-MM-DD-<topic>.md` and link it from `status.md`. Identify the issue, scope, applicable AC, review base and owner; record verification commands, results and gaps, and a Review table (`Reviewer | Finding | Resolution`) with findings, resolutions and independent re-review where required. The reviewer records findings and the implementer records resolutions. Carry the record with the work through review and integration. The Project Owner may authorize issue or PR updates separately; unavailable authorization does not replace the tracked record or authorize external writes.
 
