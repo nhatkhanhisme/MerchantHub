@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved |
+| Status | Draft |
 | Owner | Project Owner |
 | Approved | 2026-12-18 (Phase 3 status and handoff), 2026-12-18 (Phase 2 portable rules), 2026-12-17 (Phase 1 privacy revision) |
-| Updated | 2026-12-18 |
+| Updated | 2026-12-19 |
 
 How Claude Code and Codex share work on MerchantHub without an orchestrator. `AGENTS.md` §8 is the summary; this file owns the protocol. Document rules stay in `docs/README.md`.
 
@@ -59,6 +59,7 @@ Findings go as rows in the Review table (`| Reviewer | Finding | Resolution |`) 
 | Rules, conventions, decisions | `AGENTS.md`, `docs/`, ADRs | Yes |
 | Current snapshot and owner | `docs/07-progress/status.md` | Yes |
 | Session narrative | `docs/07-progress/handoffs/` | Yes |
+| Meaningful outcomes, reasoning, lessons | `docs/worklog/` (§10) | Yes |
 | Review findings | The owning document's Review section, or planless record (`docs/README.md` §8) | Yes |
 | Worktrees, tool sessions, caches, personal settings | `.worktrees/`, `~/.claude`, `~/.codex`, `*.local.*` | No |
 
@@ -85,3 +86,11 @@ Run it in every session that did not create the current branch state.
 3. A mismatch that step 2 does not explain: stop and ask.
 4. Uncommitted work is known only if the assignment, `status.md` or the handoff names its paths. Preserve it, staged, unstaged and untracked alike; never reset, stash, clean or overwrite it. Inspect read-only: `git diff --cached` and `git diff` for tracked changes; for a known untracked path, read the file itself or use `git diff --no-index /dev/null <path>`. Never stage to inspect. Never open `.env` files, credentials or ignored local data (`AGENTS.md` §4); name the path only. Any other path: stop and ask.
 5. No handoff after an interruption: the effective writer in `status.md` (Writer if present, otherwise Owner) holds the claim. Rebuild from `git log` and the diffs, mark gaps `[Assumption]`, and have the Project Owner confirm a stale claim before taking over.
+
+## 10. Worklogs
+A worklog report explains one meaningful outcome so the Project Owner can understand, explain, learn from and present it. It summarizes and links the authoritative source (status, handoff or review record, ADR, plan or spec, git); it replaces none of them, records no approval and adds no gate.
+- **Create** one report per meaningful outcome, which may span commits, sessions and contributors: a completed feature or significant improvement, a nontrivial bug investigation and resolution, a meaningful refactor or infrastructure milestone, a technical experiment with useful conclusions. A Partial, Blocked or Failed outcome qualifies when it gives substantive learning or evidence.
+- **Do not create** one for a conversation, session or commit; a routine review or correction round; a typo or formatting change; a routine test rerun; a handoff without a new outcome; a read-only inquiry without a meaningful outcome.
+- **Write** from `docs/_templates/worklog.md` at `docs/worklog/YYYY-MM-DD-<topic>.md`: the date in Asia/Ho_Chi_Minh (a reporting convention, not an application timezone decision), a lowercase English kebab-case topic, suffix `-2` on a name collision. Contributors by tool and role (`AGENTS.md` §10). State only what evidence supports; never invent alternatives, motivations, lessons, measurements or results. Completed is not Approved.
+- **Index:** `docs/worklog/INDEX.md` has exactly one row per report (date, topic linked to the report, outcome), newest first, matching the report's metadata. The effective writer (§1) edits a report and its row in the same commit; index writes are serialized like `status.md` (§4). The first report creates the index; no empty placeholders.
+- Reports are Living: correct one in a later commit and update its row in that commit. No skill, hook or tool is required.

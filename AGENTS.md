@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Approved · Version: v4 · Updated: 2026-12-18
+Status: Draft · Version: v5 · Updated: 2026-12-19
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
@@ -106,6 +106,7 @@ Claude Code and Codex share this repo. The Project Owner assigns a role (Planner
 
 ## 10. Continuity
 - Project facts live in `docs/`, never only in an agent's private memory or chat history.
+- **Worklog:** one manual report per meaningful outcome in `docs/worklog/`, explaining it for the Project Owner. It links authoritative sources, never replaces them and is not an approval. Rules: `docs/06-engineering/agent-collaboration.md` §10.
 - Durable knowledge: specs, plans, ADRs, conventions (git). Current snapshot: `docs/07-progress/status.md`. Session narrative: handoffs. Nothing else holds task state.
 - **Language:** all docs, filenames and directory names are in English.
 
@@ -116,7 +117,7 @@ Claude Code and Codex share this repo. The Project Owner assigns a role (Planner
 
 ## 11. Navigation
 - Document rules and full tree: `docs/README.md`
-- Where work stands: `docs/07-progress/status.md`, then the latest handoff if it links one
+- Where work stands: `docs/07-progress/status.md`, then the latest handoff if it links one · Outcome reports: `docs/worklog/INDEX.md`
 - Constraints: `docs/00-foundation/constraints.md` · Product: `docs/01-product/PRD.md` · Requirements: `docs/02-requirements/`
 - Architecture and ADRs: `docs/03-architecture/` · Plans: `docs/05-planning/plans/` · Conventions: `docs/06-engineering/`
 - Templates: `docs/_templates/` · Unplaced proposals: `docs/_drafts/` · Shared skills: `.agents/skills/`

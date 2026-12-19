@@ -3,19 +3,20 @@
 | Field | Value |
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
-| Updated | 2026-12-18 |
-| Latest handoff | [Phase 3 review record](handoffs/2026-12-18-status-and-handoff-review.md), closed; the [Draft handoff](handoffs/2026-12-18-status-and-handoff.md) is closed |
+| Updated | 2026-12-19 |
+| Latest handoff | [Phase 4 review record](handoffs/2026-12-19-worklogs-review.md), open |
 
 ## Phase
 Foundation and pre-implementation planning. No application code.
 
 ## Active work
-- **Branch:** `docs/status-and-handoff` from `develop` at `2cda222` (Phase 2 squash merge, PR #4). Local only.
-- **Task:** Phase 3, status and handoff rules. Approved 2026-12-18, docs only; no plan (docs-only change under `docs/README.md` §8).
-- **Owner:** Claude Code (Draft writer), Task Owner and writer; pauses after the approval commit until Hermes verifies it. Planner: Hermes. Approver: Project Owner.
+- **Branch:** `docs/worklogs` from `develop` at `a089b6a`. Local only; not pushed.
+- **Task:** Phase 4, manual outcome worklogs. Docs only; no plan (docs-only change under `docs/README.md` §8). Authorized: Draft, review corrections and final review preparation commits; not approval, push, PR or merge.
+- **Owner:** Claude Code (Draft writer), Task Owner and effective writer; pauses on the reviewed range. Planner: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `2cda222`. Round 1 reviewed `2cda222..dd94a18`, Round 2 reviewed `dd94a18..8740cd6`; Round 3 reviewed `8740cd6..e04a33e`; all NOT READY. Round 4 final review of `e04a33e..bd1d452` (cumulative `2cda222..bd1d452`): **READY**, Critical 0, Important 0, Minor 0, Blocked 0 (Codex, 2026-12-18).
-- **Working tree:** clean at the approval commit. Local only; not pushed, not merged.
+- **Review base:** `a089b6a`. Review range: `a089b6a..` the Draft commit (the first commit on the branch). No review has run.
+- **Working tree:** clean at the Draft commit.
+- **Phase 3 integration (verified 2026-12-19):** PR #5 squash-merged as `a089b6a`; `git diff --shortstat 2cda222 a089b6a` = 9 files, +225/-67. Its closed records are unchanged.
 
 ## Decisions in force
 - **Gates:** the Project Owner approved Phase 3 at `49d610b` (see the approval record). Reviewed rule text is unchanged since the READY verdict on `bd1d452`.
@@ -25,7 +26,7 @@ Foundation and pre-implementation planning. No application code.
 ## Approval record
 | Package | Approved | Scope | Evidence |
 |---|---|---|---|
-| Phase 3 | 2026-12-18 at `49d610b` (reviewed tip `bd1d452`); not yet integrated | Full: `AGENTS.md` v4, `docs/README.md` v5. Light: `agent-collaboration.md`, `_templates/status.md`, `_templates/handoff.md`. Shared skill (separate from the Light gate): `handoff` | [Review record](handoffs/2026-12-18-status-and-handoff-review.md) |
+| Phase 3 | 2026-12-18 at `49d610b` (reviewed tip `bd1d452`); PR #5 → `a089b6a` | Full: `AGENTS.md` v4, `docs/README.md` v5. Light: `agent-collaboration.md`, `_templates/status.md`, `_templates/handoff.md`. Shared skill (separate from the Light gate): `handoff` | [Review record](handoffs/2026-12-18-status-and-handoff-review.md) |
 | Phase 2 | 2026-12-18 at `a84db37`; PR #4 → `2cda222` | Full: `AGENTS.md` v3, `CLAUDE.md` v4, `docs/README.md` v4. Light: `agent-collaboration.md`, `_templates/plan.md` | [Final review](handoffs/2026-12-18-portable-shared-rules-final-review.md) |
 | Phase 1 | 2026-12-17 at `adf8cee`; PR #3 → `16520c2` | Full: `AGENTS.md` v2, `CLAUDE.md` v3, `docs/README.md` v3. Light: `agent-collaboration.md`, nine templates (status fields describe future documents). Skills `cross-review`, `handoff` | [Final review](handoffs/2026-12-17-agent-privacy-final-review.md), [review](handoffs/2026-12-17-agent-privacy-review.md) |
 | Ruleset v2 | 2026-12-17 at `c97fda4` | Full: `AGENTS.md` v1, `CLAUDE.md` v2, `docs/README.md` v2. Light: `agent-collaboration.md`, six templates | [v2 review](handoffs/2026-12-16-v2-rules-review.md) |
@@ -49,4 +50,4 @@ None for the PRD and glossary. Deferred technical questions, not blockers for ap
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Hermes verifies the local approval commit. Publication is then the next authorized action (push and PR need their own explicit step; the Project Owner squash-merges). Integration has not occurred. Do not start Phase 4.
+Codex reviews `a089b6a..` the Draft commit read-only against the docs checklist and stops at the verdict; Claude Code records it in the [review record](handoffs/2026-12-19-worklogs-review.md). `AGENTS.md`, `docs/README.md`, `agent-collaboration.md` and the template are Draft until the Project Owner decides. Do not push, open a PR or start Phase 5.
