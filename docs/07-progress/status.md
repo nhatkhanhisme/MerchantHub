@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
-| Updated | 2026-12-19 |
+| Updated | 2026-12-20 |
 | Latest handoff | [Phase 4 review record](handoffs/2026-12-19-worklogs-review.md), open |
 
 ## Phase
@@ -14,8 +14,8 @@ Foundation and pre-implementation planning. No application code.
 - **Task:** Phase 4, manual outcome worklogs. Docs only; no plan (docs-only change under `docs/README.md` §8). Authorized: Draft, review corrections and final review preparation commits; not approval, push, PR or merge.
 - **Owner:** Claude Code (Draft writer), Task Owner and effective writer; pauses on the reviewed range. Planner: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `a089b6a`. Review range: `a089b6a..` the Draft commit (the first commit on the branch). No review has run.
-- **Working tree:** clean at the Draft commit.
+- **Review base:** `a089b6a`. Round 1 reviewed `a089b6a..3d01b1b`: NOT READY (Important 1, Minor 2). Round 2 re-reviews the correction `3d01b1b..` the Round 1 correction commit (cumulative `a089b6a..` that commit).
+- **Working tree:** clean at the Round 1 correction commit.
 - **Phase 3 integration (verified 2026-12-19):** PR #5 squash-merged as `a089b6a`; `git diff --shortstat 2cda222 a089b6a` = 9 files, +225/-67. Its closed records are unchanged.
 
 ## Decisions in force
@@ -50,4 +50,4 @@ None for the PRD and glossary. Deferred technical questions, not blockers for ap
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Codex reviews `a089b6a..` the Draft commit read-only against the docs checklist and stops at the verdict; Claude Code records it in the [review record](handoffs/2026-12-19-worklogs-review.md). `AGENTS.md`, `docs/README.md`, `agent-collaboration.md` and the template are Draft until the Project Owner decides. Do not push, open a PR or start Phase 5.
+Codex independently re-reviews the Round 1 correction (I1 Important, M1, M2) read-only and stops at the verdict; Claude Code records it in the [review record](handoffs/2026-12-19-worklogs-review.md). All rule documents and the template stay Draft while the I1 fix awaits re-review. Gate order: Draft, independent review, In Review (Full gate), Project Owner approval. Do not push, open a PR or start Phase 5.
