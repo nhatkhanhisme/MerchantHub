@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Approved · Version: v3 · Updated: 2026-12-18
+Status: Approved · Version: v4 · Updated: 2026-12-18
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
@@ -14,7 +14,7 @@ Shared entry point for every AI coding agent. Codex reads this file natively; Cl
 
 ## 2. Context loading
 Read only what the task needs.
-1. Always: this file and `docs/07-progress/status.md` (owner, review base, next action). Read the latest handoff only if `status.md` links one for the current task; it is history, and `status.md` wins on any conflict.
+1. Always: this file and `docs/07-progress/status.md` (owner, review base, next action). In a session that did not create the branch state, run the recovery check in `docs/06-engineering/agent-collaboration.md` §9 before writing. Read the latest handoff only if `status.md` links one for the current task; it is history, and `status.md` wins on any conflict.
 2. Then by task type:
    - docs work: `docs/README.md`
    - feature work: the feature spec, the architecture docs and ADRs it links, the plan
@@ -82,7 +82,7 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 | Implementation | `test-driven-development`; `executing-plans` or `subagent-driven-development`; `using-git-worktrees` | Code and tests |
 | Verification | `verification-before-completion`, plus the AC check in `docs/README.md` §7 | Evidence per `docs/README.md` §8 |
 | Code review | tool-specific review (`CLAUDE.md`), or `cross-review` by the other agent; findings handled with `receiving-code-review` | Findings per `docs/06-engineering/agent-collaboration.md` §6 |
-| Handoff | `handoff`, only when switching tools or ending a session with unfinished work | Note in `docs/07-progress/handoffs/` |
+| Handoff | `handoff`, only in the cases in `docs/06-engineering/agent-collaboration.md` §8 | Note in `docs/07-progress/handoffs/` |
 | Finish | `finishing-a-development-branch` | The Project Owner squash-merges into `develop` |
 
 - These output paths override skill defaults. Never write to `docs/superpowers/`.
@@ -92,8 +92,9 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 
 ## 8. Working with another agent
 Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
-- **One writer per branch.** The writer owns the task until it hands off.
-- Hand off when switching tools or ending a session with unfinished work, using `handoff` if available or the manual fallback in §7. Within a review loop, update the Owner line in `status.md` instead. Review another agent's work independently using `cross-review` if available or the manual fallback.
+- **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md`, never Owner.
+- Task Owner, writer and reviewer are different things. A reviewer starts from the Reviewer line and Review base in `status.md`, does not commit, and never moves write ownership.
+- Write a handoff or review record only as `docs/06-engineering/agent-collaboration.md` §8 says (a transfer of writing, an unfinished session, or a rule-document review), using `handoff` if available or the manual fallback in §7. Otherwise `status.md` is the record. Review another agent's work independently using `cross-review` if available or the manual fallback.
 - Full protocol: `docs/06-engineering/agent-collaboration.md`.
 
 ## 9. Definition of Done
