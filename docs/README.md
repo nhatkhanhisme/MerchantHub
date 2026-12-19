@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved (v5) |
+| Status | Approved (v6) |
 | Owner | Project Owner |
-| Approved | 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
-| Updated | 2026-12-18 |
+| Approved | 2026-12-20 (v6), 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
+| Updated | 2026-12-19 |
 | Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with the Project Owner's answers |
 
 This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/AGENTS.md`, shared by every agent; Claude Code-only additions live in `/CLAUDE.md`.
@@ -88,10 +88,13 @@ docs/
     status.md                               Now          current snapshot and resume point
     handoffs/YYYY-MM-DD-<topic>.md          On demand    trigger: transfer of writing, unfinished session or rule-document review
     reviews/YYYY-MM-DD-<topic>.md           On demand    evidence and review record for bounded work without a plan (§8)
+  worklog/
+    INDEX.md                                On demand    trigger: the first worklog report; one row per report
+    YYYY-MM-DD-<topic>.md                   On demand    trigger: a meaningful outcome (agent-collaboration.md §10)
   08-research/
     evaluations/<topic>.md                  On demand    trigger: a non-trivial comparison feeds an ADR
     spikes/<topic>.md                       On demand    trigger: a time-boxed experiment runs
-  _templates/                               Now          templates for Now docs + feature spec, plan, ADR, handoff
+  _templates/                               Now          templates for Now docs + feature spec, plan, ADR, handoff, worklog
   _drafts/                                  Now          proposals that have no final home yet
 ```
 - **Split rule:** a document nearing 500 lines is split by AREA into a folder. One index file in that folder keeps ownership.
@@ -127,6 +130,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
 | handoffs/*.md | Session narrative | status | Next session | Transfer, unfinished session or rule review | Living |
 | reviews/*.md | Planless bounded work: verification and review record | issue, AC if applicable | Reviewers, Project Owner | Bounded work without a plan | Living |
+| worklog/*.md, INDEX.md | Educational outcome reports; summaries that link their sources, no authority of their own | status, handoffs, plans, specs, ADRs, git | Project Owner, later sessions | Meaningful outcome | Living |
 | 08-research/* | Evidence with sources | — | ADRs, specs | Research done | Living |
 
 **Owned outside `docs/`:**
@@ -147,7 +151,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 - `status.md` links to issues and the board; it never copies them.
 
 ## 6. Naming and IDs
-- **File names:** ID-based, no dates: `<AREA>-<name>.md`, `<PLAN-ID>-<name>.md`, `ADR-nnnn-<title>.md`. Dates go in each file's metadata block. Exceptions: handoffs and bounded-work review records are dated, and research notes use a topic slug.
+- **File names:** ID-based, no dates: `<AREA>-<name>.md`, `<PLAN-ID>-<name>.md`, `ADR-nnnn-<title>.md`. Dates go in each file's metadata block. Exceptions: handoffs, worklog reports and bounded-work review records are dated, and research notes use a topic slug.
 - **ID form:** `<TYPE>-<AREA>-<nn>`. Types: `FR`, `BR`, `UC`, `AC`, `NFR` (AREA `SYS` for system-wide), `PLAN`. Tasks are `TASK-<AREA>-<plan nn>-<nn>` (e.g. `TASK-ORD-01-03`). ADRs are `ADR-nnnn`; the first is `ADR-0001` and the next is the highest existing + 1. There is no ADR registry. Planning labels (for example in `status.md`) are not IDs.
 - **Registries:**
   - `02-requirements/SRS.md` holds the AREA codes and the next free FR, BR, UC, AC and NFR number per area.
