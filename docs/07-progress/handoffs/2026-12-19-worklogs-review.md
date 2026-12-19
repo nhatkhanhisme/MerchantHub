@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Class | Living |
-| State | Open |
+| State | Closed |
 | Date | 2026-12-19 |
 | Branch | `docs/worklogs` from `develop` at `a089b6a`, local only |
 | From → to | Claude Code (Draft writer) → Codex (Reviewer) |
 | Role requested | Reviewer: independent read-only review |
-| Base / HEAD | `a089b6a` / the review preparation commit (parent `c2cd8cb`) |
-| Working tree | Clean at the review preparation commit |
+| Base / HEAD | `a089b6a` / the approval commit (parent `10ce1d0`) |
+| Working tree | Clean at the approval commit |
 | Status snapshot | [status.md](../status.md) |
 
 Opened under the Approved Phase 3 rules at `a089b6a`. Rule documents in scope: `AGENTS.md` v5, `docs/README.md` v6 (Full gate, Draft); `agent-collaboration.md` §10 and `_templates/worklog.md` (Light gate, Draft). Worklog reports and `INDEX.md` are proposed as Living.
@@ -40,6 +40,9 @@ Review preparation (Claude Code, 2026-12-20, start HEAD `c2cd8cb`, clean tree): 
 
 Executed: `git diff --check` exit 0; relative links in the edited and linked documents resolve; 1 report and 1 matching row (date, title, outcome); the report correction is body-only and the index has no row change; a scratch-directory script on a copy of `docs/worklog/`: a body-only edit keeps the row match, while a title, date or outcome change breaks it, so the row must change in that commit; the narrowed sentence compared with `agent-collaboration.md` §9 at `dd94a18` (step 2 stop before step 5) and `a089b6a` (step 3); privacy grep on added lines no match. Walkthrough only: Full and Light gate states against `docs/README.md` §2.
 
+## Decision
+The Project Owner explicitly approved the complete Phase 4 revision on 2026-12-20 at `10ce1d0`, reviewed tip `c2cd8cb` (Codex: READY AFTER MINOR FIXES). Hermes (Planner) verified the two Round 2 Minor corrections in `10ce1d0` before the approval; Codex did not review that commit. Full gate: `AGENTS.md` v5, `docs/README.md` v6. Light gate: `agent-collaboration.md` and the `_templates/worklog.md` revision. Living, without approval states: `docs/worklog/INDEX.md` and the Phase 3 pilot report. The reporting date convention is a documentation convention, not an application timezone decision. This record is closed in the commit that records the decision and is not edited afterwards.
+
 ## Verification
 Executed by Claude Code, 2026-12-19, at the Draft commit:
 - Start state: branch `docs/worklogs` from `a089b6a`, empty `git status --short`.
@@ -53,8 +56,8 @@ Walkthrough by reading, not execution: triggers and non-triggers, manual operati
 Not run: application tests, any runtime pilot, any documentation verification command (none exists), independent review.
 
 ## Next
-- The Project Owner decides on approval of the Full-gate (In Review) and Light-gate (Draft) documents. The writer then records the decision and closes this record in that commit, only when authorized.
-- Out of scope: approval, push, PR, merge, Phase 5.
+- None in this record: `status.md` holds the next action (Hermes verifies the approval commit; publication needs its own step).
+- Out of scope: push, PR, merge, Phase 5.
 
 ## Open items
-- Whether the report date convention (Asia/Ho_Chi_Minh) needs an ADR once the timezone ADR is decided. `[Assumption]` no.
+- Report date convention (Asia/Ho_Chi_Minh): a documentation convention, not an application timezone decision (`agent-collaboration.md` §10). `[Decided]` with the Phase 4 approval.
