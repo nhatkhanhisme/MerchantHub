@@ -8,8 +8,8 @@
 | Branch | `docs/worklogs` from `develop` at `a089b6a`, local only |
 | From → to | Claude Code (Draft writer) → Codex (Reviewer) |
 | Role requested | Reviewer: independent read-only review |
-| Base / HEAD | `a089b6a` / the Round 1 correction commit (parent `3d01b1b`) |
-| Working tree | Clean at the correction commit |
+| Base / HEAD | `a089b6a` / the review preparation commit (parent `c2cd8cb`) |
+| Working tree | Clean at the review preparation commit |
 | Status snapshot | [status.md](../status.md) |
 
 Opened under the Approved Phase 3 rules at `a089b6a`. Rule documents in scope: `AGENTS.md` v5, `docs/README.md` v6 (Full gate, Draft); `agent-collaboration.md` §10 and `_templates/worklog.md` (Light gate, Draft). Worklog reports and `INDEX.md` are proposed as Living.
@@ -28,6 +28,18 @@ Codex (Reviewer, cross-review), 2026-12-19, `a089b6a..3d01b1b`. Original verdict
 
 Round 1 correction (Claude Code, 2026-12-20, start HEAD `3d01b1b`, clean tree). Executed: `git show` of `agent-collaboration.md` at `2cda222` (line 46, no recovery sequence), `dd94a18` (§9 step 2 stops on mismatch, step 5 handles squash merges) and `a089b6a` (step 3 stops only on an unexplained mismatch); the `handoff` skill's Owner step is identical at `2cda222` and `dd94a18`; M1 wording compared with the Phase 3 record line 73; a scratch-directory script applying the suffix rule gives `<base>.md` when free, `-2` when only the base exists, `-3` when base and `-2` exist, and `-4` for base, `-2`, `-3`; with base, `-2`, `-4` it gives `-3` (first unused). Index unchanged: report title, date and outcome unchanged; still 1 report and 1 row. `git diff --check` exit 0; 20 relative links in the edited and linked documents, 0 broken; privacy grep no match; the Phase 3 record is unchanged. Walkthrough only: the corrected narrative read against the Phase 3 record. Not run: application tests, runtime pilot, independent re-review.
 
+## Round 2
+Codex (Reviewer, cross-review), 2026-12-20, primary range `3d01b1b..c2cd8cb`, cumulative `a089b6a..c2cd8cb`. Original verdict: **READY AFTER MINOR FIXES** (Critical 0, Important 0, Minor 2, Blocked 0). Round 1 I1, M1 and M2 resolved; the reviewer confirmed historical separation, evidence provenance, suffix handling, gate boundaries and the reporting timezone convention. Static review only: no application tests, runtime transfer pilot or documentation verification command. IDs "Round 2 M1/M2" differ from Round 1 M1/M2.
+
+| Reviewer | Finding | Resolution |
+|---|---|---|
+| Codex (Reviewer, cross-review), 2026-12-20 | Round 2 M1 Minor: `agent-collaboration.md:95-96` and `INDEX.md:9` require a row edit for every report correction, even with unchanged metadata. | Claude Code (Draft writer): §10 keeps one matching row per report, creates report and row together, checks the row on every report change, updates it only when date, title, outcome or filename changes; body-only corrections need no row edit. `INDEX.md` points to the rules instead of restating them. |
+| Codex (Reviewer, cross-review), 2026-12-20 | Round 2 M2 Minor: the pilot report line 20 says an early mismatch stop blocks every normal post-merge resume. | Claude Code (Draft writer): narrowed to records that still reference a squash-merged branch, where an early stop can wrongly block recovery. |
+
+Review preparation (Claude Code, 2026-12-20, start HEAD `c2cd8cb`, clean tree): `AGENTS.md` v5 and `docs/README.md` v6 moved Draft to In Review, status line only; `agent-collaboration.md` and `_templates/worklog.md` stay Draft (Light gate); the template is unchanged. No reviewer has reviewed this commit; the Round 2 verdict above applies to `c2cd8cb`. This is not approval; the record stays open for the Project Owner's decision.
+
+Executed: `git diff --check` exit 0; relative links in the edited and linked documents resolve; 1 report and 1 matching row (date, title, outcome); the report correction is body-only and the index has no row change; a scratch-directory script on a copy of `docs/worklog/`: a body-only edit keeps the row match, while a title, date or outcome change breaks it, so the row must change in that commit; the narrowed sentence compared with `agent-collaboration.md` §9 at `dd94a18` (step 2 stop before step 5) and `a089b6a` (step 3); privacy grep on added lines no match. Walkthrough only: Full and Light gate states against `docs/README.md` §2.
+
 ## Verification
 Executed by Claude Code, 2026-12-19, at the Draft commit:
 - Start state: branch `docs/worklogs` from `a089b6a`, empty `git status --short`.
@@ -41,7 +53,7 @@ Walkthrough by reading, not execution: triggers and non-triggers, manual operati
 Not run: application tests, any runtime pilot, any documentation verification command (none exists), independent review.
 
 ## Next
-- Codex reviews read-only and stops at the verdict; the writer appends it as Round 1.
+- The Project Owner decides on approval of the Full-gate (In Review) and Light-gate (Draft) documents. The writer then records the decision and closes this record in that commit, only when authorized.
 - Out of scope: approval, push, PR, merge, Phase 5.
 
 ## Open items

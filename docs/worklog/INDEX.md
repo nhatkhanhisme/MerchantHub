@@ -6,7 +6,7 @@
 | Rules | `docs/06-engineering/agent-collaboration.md` §10 |
 | Current state | [status.md](../07-progress/status.md) |
 
-One row per report, newest first, matching each report's metadata. The effective writer edits a report and its row in the same commit.
+One row per report, newest first, matching its date, title and outcome. When rows change: the rules linked above.
 
 | Date | Topic | Outcome |
 |---|---|---|
