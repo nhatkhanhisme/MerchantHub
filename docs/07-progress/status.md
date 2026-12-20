@@ -13,10 +13,10 @@ Foundation and pre-implementation planning. No application code.
 - **Branch:** `docs/agent-orchestration` from `develop` at `5652190`. Local only; not pushed.
 - **Task:** Phase 5, orchestration protocol: design only; orchestration stays inactive. Docs only; no plan (docs-only change under `docs/README.md` §8). Authorized: Draft, review corrections and final review preparation commits; not approval, push, PR, merge, delegation, runtime pilots or permission changes.
 - **Mode:** Direct.
-- **Owner:** Claude Code (Draft writer), Task Owner and effective writer; pauses on the reviewed range after the Draft commit. Planner and evidence verifier: Hermes. Approver: Project Owner.
+- **Owner:** Claude Code (Draft writer), Task Owner and effective writer; Round 1 corrections committed, paused for re-review. Planner and evidence verifier: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `5652190`. The Draft commit is the first tip to review.
-- **Working tree:** clean at the Draft commit.
+- **Review base:** `5652190`. Round 1 reviewed `5652190..fb612f2`: **NOT READY** (Critical 0, Important 6, Minor 1, Blocked 0; Codex, 2026-12-20); Hermes (Planner) verified all seven findings. Corrections are in the Round 1 correction commit, unreviewed.
+- **Working tree:** clean at the Round 1 correction commit.
 - **Phase 4 integration (verified 2026-12-20):** PR #6 squash-merged as `5652190`; its tree equals the approval commit `b58d33f`. Its closed record is unchanged.
 
 ## Decisions in force
@@ -52,4 +52,4 @@ None for the PRD and glossary. Deferred technical questions, not blockers for ap
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Codex reviews the Phase 5 Draft range `5652190..docs/agent-orchestration` (Draft commit at the tip) read-only when the Project Owner relays the assignment; findings go to the [review record](handoffs/2026-12-20-agent-orchestration-review.md). Orchestration stays inactive (B2).
+Codex re-reviews the Round 1 correction range `fb612f2..docs/agent-orchestration` (cumulative from `5652190`) read-only when the Project Owner relays the assignment; findings go to the [review record](handoffs/2026-12-20-agent-orchestration-review.md). Orchestration stays inactive (B2).

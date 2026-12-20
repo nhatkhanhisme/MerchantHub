@@ -15,30 +15,32 @@ How an orchestrator coordinates agents in Orchestrated Mode. Direct Mode needs n
 - **Preferred future distribution** `[Decided]`: Hermes orchestrates, reviews independently and reports; Claude Code plans and designs; Codex implements and tests; the Project Owner decides, approves and oversees. Roles stay per task and interchangeable (`agent-collaboration.md` §2). This distribution is inactive until §2 holds.
 
 ## 2. Activation and deactivation
-Orchestrated Mode is active for a task only while all of these hold:
-1. This file is Approved.
-2. The Project Owner explicitly authorizes it for that task or a named set of tasks, naming the orchestrator and whether it may dispatch read-only workers, writing workers or both.
+Orchestrated Mode is operational for a task only while all of these hold:
+1. This file is Approved, and the infrastructure refactor is completed, validated and approved by the Project Owner (B2 in `status.md`).
+2. The Project Owner explicitly authorizes it for that task or a named set of tasks, naming the orchestrator and its grants (§3).
 3. Each execution path it will use (orchestrator to worker, per tool and action) is Observed (§9).
-4. `status.md` records the mode, the orchestrator and the authorization's scope (Mode line, `docs/_templates/status.md`).
+4. `status.md` records the mode, the orchestrator and the authorization's scope (Mode line, `docs/_templates/status.md`), and each dispatch meets §10.
 
-An Approved protocol, an available tool or a past authorization activates nothing by itself.
-- **Suspend:** stop dispatching on an immediate escalation (§6), a failure §8 cannot reconcile, or a Project Owner instruction. Resume once the cause is resolved within remaining authorization.
-- **Cancel:** the Project Owner cancels a task or a worker run; the orchestrator applies §8.
-- **Deactivate:** when the authorization ends or is withdrawn, or a condition above stops holding. The orchestrator stops dispatching, applies §8 to running workers and records Direct in `status.md`. Deactivation moves no Owner or Writer and skips no review.
+Protocol approval, an available tool, a past authorization or a successful pilot activates nothing by itself. A **validation pilot** is separately authorized by the Project Owner, bounded in scope, actions and paths, and recorded in its own validation record; it needs no operational activation and grants no operational authority.
+- **Suspend:** on an immediate escalation (§6), a failure §8 cannot reconcile or a Project Owner instruction, dispatch stops and every affected running worker is contained per §8. Resume only after reconciliation, within remaining authorization.
+- **Cancel:** the Project Owner ends a task or a worker run; §8 applies.
+- **Deactivate:** the authorization ends or is withdrawn, or a condition above stops holding. The affected operations stop at once, even before any record changes, and §8 applies to running workers. A stale Mode line never restores withdrawn authority.
+- **Recording a change:** the Project Owner or the orchestrator initiates it; the effective writer records it in `status.md` in its next authorized commit, the orchestrator only if it is that writer. With no effective writer available, the change is reported to the Project Owner as pending, and no agent takes over the stale claim (`agent-collaboration.md` §9 step 5). No change moves Owner or Writer or skips review.
 
 ## 3. Authority
 Effective authority is the intersection of the Approved repository rules, the Project Owner's explicit authorization, the assigned task scope and the permissions the runtime enforces. No layer expands another.
 - A Task Brief conveys authority; it never creates it. A brief may narrow authority, never widen it.
 - Only the orchestrator dispatches, within its authorization. Workers never redelegate.
+- **Separate grants.** The Project Owner grants each explicitly, for a bounded scope: dispatching workers, selecting the effective writer, transferring writing, and committing. None implies another. Under a transfer grant the orchestrator directs transfers within that scope without a new assignment for each; every transfer still follows `agent-collaboration.md` §1. Direct Mode keeps the Project Owner's assignment model.
 - The orchestrator is not, by that role, the Task Owner, effective writer or reviewer; it holds those only when assigned (`agent-collaboration.md` §1).
 - Within authorization, routine work needs no new approval: reading, investigation, verification, in-scope corrections including Minor fixes, and re-dispatch after a reconciled failure.
-- Reserved to the Project Owner, as in `AGENTS.md` §4: gate moves and approvals, commits beyond the authorization, push, PRs and other GitHub writes, merge, deploy, deletion, dependencies, permissions and trust, human-review areas, scope expansion and product decisions.
+- Reserved to the Project Owner, as in `AGENTS.md` §4: the decisions `docs/README.md` §2 assigns to it (an authorized agent still moves reviewed work to In Review), commits beyond the authorization, push, PRs and other GitHub writes, merge, deploy, deletion, dependencies, permissions and trust, human-review areas, scope expansion and product decisions.
 
 ## 4. Orchestrator responsibilities
 1. Analyze the request; load context (`AGENTS.md` §2); run the recovery check (`agent-collaboration.md` §9).
 2. Fix scope, routing (`docs/README.md` §8) and the actions that still need authorization.
 3. Decompose into one-concern tasks ordered by dependency. Reuse plan tasks and IDs; keep no second registry.
-4. Assign agent, role and effective writer per task, and issue a Task Brief (§5).
+4. Assign agent and role per task, and the effective writer only under a writer grant (§3); issue a Task Brief (§5).
 5. Track workers; enforce timeouts and stop conditions.
 6. Verify each Worker Result independently (§9) before relying on it.
 7. Arrange independent review and route corrections (§7).
@@ -46,7 +48,7 @@ Effective authority is the intersection of the Approved repository rules, the Pr
 9. Report outcomes to the Project Owner with open decisions batched (§6).
 
 ## 5. Contracts
-Both are plain Markdown in the dispatch or reply. Omit fields that do not apply. A brief missing a needed field means stop and ask. Neither is persisted on its own: content that must survive a session goes into the record that already owns it (plan, `status.md`, handoff or review record).
+Both are plain Markdown in the dispatch or reply. Omit fields that do not apply. A brief missing a needed field means stop and ask. Neither is persisted on its own; what recovery needs is recorded per §10.
 
 **Task Brief**
 ```markdown
@@ -84,15 +86,15 @@ Both are plain Markdown in the dispatch or reply. Omit fields that do not apply.
 - Findings and resolutions follow `AGENTS.md` §7 and `agent-collaboration.md` §6. The orchestrator routes findings to the effective writer; Minor fixes proceed under the existing authorization; Critical findings and `Blocked: Project Owner` gaps escalate.
 
 ## 8. Execution, failure and recovery
-- **Sequential by default.** Parallel work follows `agent-collaboration.md` §4 and also needs every parallel execution path Observed (§9). Overlapping paths are never dispatched in parallel.
-- **On timeout, cancellation, failure or interruption:**
+- **Sequential by default.** Parallel work follows `agent-collaboration.md` §4, including its claims, and also needs every parallel execution path Observed (§9). Overlapping paths are never dispatched in parallel.
+- **On suspension, cancellation, deactivation, timeout, failure or interruption,** for each affected worker:
   1. Suspend dependent work.
-  2. Establish whether the worker has stopped. Until confirmed, treat it as active and dispatch no writer to its paths.
+  2. Establish whether the worker has stopped; a cancellation request, a timeout or a lost connection does not prove it. Until confirmed, treat it as active and dispatch no writer to its paths.
   3. Preserve all changes; never reset, stash, clean or overwrite them.
-  4. Reconcile Git state, ownership and evidence with `agent-collaboration.md` §9.
+  4. Reconcile its actual effects, Git state, ownership and evidence with `agent-collaboration.md` §9 before resuming or transferring work.
   5. Resume only within remaining authorization; never retry blindly.
   6. Escalate ownership or safety problems that stay unresolved.
-- **Recovery without chat:** Git and the existing records carry everything needed to resume (`agent-collaboration.md` §9).
+- **Recovery without chat:** Git and the records §10 requires carry everything needed to resume (`agent-collaboration.md` §9).
 - **Fallback:** if the orchestrator or a worker is unavailable, the task continues in Direct Mode under the same records. Fallback moves no Owner or Writer and skips no review. Missing optional tools or skills use the manual fallbacks in `AGENTS.md` §7.
 
 ## 9. Capability and evidence
@@ -106,5 +108,6 @@ Capability evidence and versions live in the record of the validation that obser
 
 ## 10. Records
 - `status.md`: mode, orchestrator and authorization scope for the active task; no per-worker history.
+- **Before each writing dispatch,** the existing owning records (`status.md` Active work, the plan task, or an open handoff or review record) hold, directly or by reference: task, agent and role, authorization source and boundaries, branch, pinned baseline and paths, effective writer, stop conditions and the dispatch state needed to reconcile an interruption. The authorized effective writer records them. A read-only dispatch needs no new record, and a read-only worker never gains write permission to make one. If no authorized writer can record them, do not dispatch: continue in Direct Mode or ask the Project Owner.
 - Handoffs and review records: `agent-collaboration.md` §8. Moving writing between workers is a transfer of writing.
 - Worklogs: one per meaningful outcome (`agent-collaboration.md` §10), never per worker run.
