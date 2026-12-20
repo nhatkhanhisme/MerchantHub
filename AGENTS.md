@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Approved · Version: v5 · Updated: 2026-12-19
+Status: Draft · Version: v6 · Updated: 2026-12-20
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
@@ -19,7 +19,7 @@ Read only what the task needs.
    - docs work: `docs/README.md`
    - feature work: the feature spec, the architecture docs and ADRs it links, the plan
    - bug fix: the feature spec and its tests
-   - work involving another agent (handoff, review, parallel work): `docs/06-engineering/agent-collaboration.md`
+   - work involving another agent (handoff, review, parallel work): `docs/06-engineering/agent-collaboration.md`; in Orchestrated Mode also `docs/06-engineering/agent-orchestration.md`
 3. Never scan the whole repo. Skip generated and IDE files (`server/target/`, `.idea/`, `.vscode/`).
 
 - **Conflicts:** Approved beats Draft. A superseding ADR wins. Any other conflict: stop and ask.
@@ -91,11 +91,12 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 - **Backlog:** GitHub Issues and Projects in `nhatkhanhisme/MerchantHub`. One issue per plan; tasks are plan checkboxes; one PR per task, referencing the plan's issue.
 
 ## 8. Working with another agent
-Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
+Claude Code, Codex and other assigned agents share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Everything the next agent needs passes through git-tracked files.
+- **Modes.** Direct Mode is the default and a complete workflow: the Project Owner assigns and relays, and agents do not talk to each other directly. Orchestrated Mode applies to a task only while every activation condition in `docs/06-engineering/agent-orchestration.md` §2 holds; an approved protocol or an available tool authorizes nothing by itself.
 - **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md`, never Owner.
 - Task Owner, writer and reviewer are different things. A reviewer starts from the Reviewer line and Review base in `status.md`, does not commit, and never moves write ownership.
 - Write a handoff or review record only as `docs/06-engineering/agent-collaboration.md` §8 says (a transfer of writing, an unfinished session, or a rule-document review), using `handoff` if available or the manual fallback in §7. Otherwise `status.md` is the record. Review another agent's work independently using `cross-review` if available or the manual fallback.
-- Full protocol: `docs/06-engineering/agent-collaboration.md`.
+- Full protocol: `docs/06-engineering/agent-collaboration.md`; Orchestrated Mode: `docs/06-engineering/agent-orchestration.md`.
 
 ## 9. Definition of Done
 - Acceptance criteria met and covered by passing tests (`./mvnw test`), or "docs only, no verification command" stated.

@@ -18,6 +18,7 @@ Delete this comment.
 ## Active work
 - **Branch:** `<branch>`, created from `develop`. <Pushed or not; merge state.>
 - **Task:** <TASK-ID or short description>.
+- **Mode:** <Direct; or Orchestrated by <tool>, with the authorization's scope and source> (`docs/06-engineering/agent-orchestration.md` §2).
 - **Plan:** <link to plan and its GitHub issue, or "none" with the reason>.
 - **Owner:** <Task Owner, or "none"> (`docs/06-engineering/agent-collaboration.md`).
 - **Reviewer:** <agent, read-only, starts from this line and the review base, or "none">.
