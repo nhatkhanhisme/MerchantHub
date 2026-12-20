@@ -22,7 +22,7 @@ Delete this comment.
 - **Plan:** <link to plan and its GitHub issue, or "none" with the reason>.
 - **Owner:** <Task Owner, or "none"> (`docs/06-engineering/agent-collaboration.md`).
 - **Reviewer:** <agent, read-only, starts from this line and the review base, or "none">.
-- **Writer:** <optional writing override; omit while writing is with the Owner. Effective writer = Writer if present, otherwise Owner>.
+- **Writer:** <optional writing override; omit while writing is with the Owner. Effective writer = Writer if present, otherwise Owner; a valid parallel claim names the writer for its branch only (`docs/06-engineering/agent-collaboration.md` §4)>.
 - **Review base:** <commit or range under review and what the review covered, or "none">.
 - **Working tree:** <clean, or the known uncommitted paths and their owner>.
 

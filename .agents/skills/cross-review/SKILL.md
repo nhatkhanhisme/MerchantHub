@@ -5,7 +5,7 @@ description: Use in MerchantHub when asked to independently review work another 
 
 # Cross-review
 
-An independent review by an agent that did not write the work or direct it in substance; otherwise stop. Protocol: `docs/06-engineering/agent-collaboration.md`.
+An independent review by an agent that did not write, correct or direct the work in substance; otherwise stop. Protocol: `docs/06-engineering/agent-collaboration.md`.
 
 ## Steps
 1. **Load only what the review needs:** `AGENTS.md`, `docs/07-progress/status.md` (Owner, review base, scope), the documents it links (spec, plan, ADRs), and `docs/README.md` for docs reviews. Read the latest handoff only if `status.md` links one for this task. It is history; `status.md` wins on any conflict.

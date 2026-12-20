@@ -91,7 +91,7 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 - **Backlog:** GitHub Issues and Projects in `nhatkhanhisme/MerchantHub`. One issue per plan; tasks are plan checkboxes; one PR per task, referencing the plan's issue.
 
 ## 8. Working with another agent
-Claude Code, Codex and other assigned agents share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Everything the next agent needs passes through git-tracked files.
+Claude Code, Codex and other assigned agents share this repo. The Project Owner, or in Orchestrated Mode an orchestrator within its grants, assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Everything the next agent needs passes through git-tracked files.
 - **Modes.** Direct Mode is the default and a complete workflow: the Project Owner assigns and relays, and agents do not talk to each other directly. Orchestrated Mode applies to a task only while every activation condition in `docs/06-engineering/agent-orchestration.md` §2 holds; an approved protocol or an available tool authorizes nothing by itself.
 - **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md`, never Owner.
 - Task Owner, writer and reviewer are different things. A reviewer starts from the Reviewer line and Review base in `status.md`, does not commit, and never moves write ownership.
