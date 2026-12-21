@@ -93,7 +93,7 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 ## 8. Working with another agent
 Claude Code, Codex and other assigned agents share this repo. The Project Owner, or in Orchestrated Mode an orchestrator within its grants, assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Everything the next agent needs passes through git-tracked files.
 - **Modes.** Direct Mode is the default and a complete workflow: the Project Owner assigns and relays, and agents do not talk to each other directly. Orchestrated Mode applies to a task only while every activation condition in `docs/06-engineering/agent-orchestration.md` §2 holds; an approved protocol or an available tool authorizes nothing by itself.
-- **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md`, never Owner.
+- **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md` or changing a parallel claim, never Owner.
 - Task Owner, writer and reviewer are different things. A reviewer starts from the Reviewer line and Review base in `status.md`, does not commit, and never moves write ownership.
 - Write a handoff or review record only as `docs/06-engineering/agent-collaboration.md` §8 says (a transfer of writing, an unfinished session, or a rule-document review), using `handoff` if available or the manual fallback in §7. Otherwise `status.md` is the record. Review another agent's work independently using `cross-review` if available or the manual fallback.
 - Full protocol: `docs/06-engineering/agent-collaboration.md`; Orchestrated Mode: `docs/06-engineering/agent-orchestration.md`.

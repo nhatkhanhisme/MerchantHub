@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Class | Living (see `docs/README.md` §2) |
-| Updated | 2026-12-20 |
+| Updated | 2026-12-21 |
 | Latest handoff | [Phase 5 review record](handoffs/2026-12-20-agent-orchestration-review.md), open |
 
 ## Phase
@@ -13,10 +13,10 @@ Foundation and pre-implementation planning. No application code.
 - **Branch:** `docs/agent-orchestration` from `develop` at `5652190`. Local only; not pushed.
 - **Task:** Phase 5, orchestration protocol: design only; orchestration stays inactive. Docs only; no plan (docs-only change under `docs/README.md` §8). Authorized: Draft, review corrections and final review preparation commits; not approval, push, PR, merge, delegation, runtime pilots or permission changes.
 - **Mode:** Direct.
-- **Owner:** Claude Code (Draft writer), Task Owner and effective writer; Round 2 corrections committed, paused for re-review. Planner and evidence verifier: Hermes. Approver: Project Owner.
+- **Owner:** Claude Code (Draft writer), Task Owner and effective writer; Round 3 corrections committed, paused for re-review. Planner and evidence verifier: Hermes. Approver: Project Owner.
 - **Reviewer:** Codex (read-only, independent).
-- **Review base:** `5652190`. Round 1 reviewed `5652190..fb612f2`: **NOT READY** (Critical 0, Important 6, Minor 1, Blocked 0; Codex, 2026-12-20); Hermes (Planner) verified all seven findings. Round 2 reviewed `fb612f2..818940c` (cumulative from `5652190`): **NOT READY** (open: Critical 0, Important 6, Minor 1, Blocked 0; R1-01, R1-02, R1-07 resolved; Codex, 2026-12-20); Hermes verified the findings. Round 2 corrections are in the Round 2 correction commit, unreviewed.
-- **Working tree:** clean at the Round 2 correction commit.
+- **Review base:** `5652190`. Round 1 reviewed `5652190..fb612f2`: **NOT READY** (Critical 0, Important 6, Minor 1, Blocked 0; Codex, 2026-12-20); Hermes (Planner) verified all seven findings. Round 2 reviewed `fb612f2..818940c` (cumulative from `5652190`): **NOT READY** (open: Critical 0, Important 6, Minor 1, Blocked 0; R1-01, R1-02, R1-07 resolved; Codex, 2026-12-20); Hermes verified the findings. Round 3 reviewed `818940c..185de7b` (cumulative from `5652190`): **NOT READY** (open: Critical 0, Important 2 (R1-06, R2-02), Minor 0, Blocked 0; R1-03, R1-04, R1-05, R2-01, R2-03 resolved; Codex, 2026-12-21); Hermes verified both. Round 3 corrections are in the Round 3 correction commit, unreviewed.
+- **Working tree:** clean at the Round 3 correction commit.
 - **Phase 4 integration (verified 2026-12-20):** PR #6 squash-merged as `5652190`; its tree equals the approval commit `b58d33f`. Its closed record is unchanged.
 
 ## Decisions in force
@@ -52,4 +52,4 @@ None for the PRD and glossary. Deferred technical questions, not blockers for ap
 - Separately, decide the F1–F8 foundation ADR list, branch and writer. Claude proposed it and Codex reviewed it in chat. Compare complete configurations for F1 (architecture, packages and enforcement) and F6 (protocol, tokens, credentials and sessions). No ADR has been drafted or accepted.
 
 ## Next action
-Codex re-reviews the Round 2 correction range `818940c..docs/agent-orchestration` (cumulative from `5652190`) read-only when the Project Owner relays the assignment; findings go to the [review record](handoffs/2026-12-20-agent-orchestration-review.md). Orchestration stays inactive (B2).
+Codex re-reviews the Round 3 correction range `185de7b..docs/agent-orchestration` (cumulative from `5652190`) read-only when the Project Owner relays the assignment; findings go to the [review record](handoffs/2026-12-20-agent-orchestration-review.md). Orchestration stays inactive (B2).
