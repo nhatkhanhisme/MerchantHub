@@ -39,7 +39,7 @@ The Project Owner is responsible for every zone and is the sole approver.
 
 ## 4. Hard limits
 - **Branches:** work on a topic branch created from `develop`. Never commit to `develop` or `main` directly. Branches merge into `develop` by squash merge; the Project Owner performs the merge.
-- **Commits:** one commit per reviewable unit: the Draft commit, then one "address review" commit per review round. `status.md` and any handoff change go in the same commit as the work.
+- **Commits:** one commit per reviewable unit: the Draft commit, then one "address review" commit per review round. `status.md` and any handoff change go in the same commit as the work; on a claimed parallel branch, see `docs/06-engineering/agent-collaboration.md` §4.
 - **Authorization:** within an explicitly assigned task, perform routine checks, collect evidence and correct in-scope findings without asking again. A local commit requires explicit authorization covering it. Never infer authorization to push, write to GitHub, merge, deploy, delete files, change dependencies or expand permissions.
 - **Plan first:** plan multi-file work. Application code requires an Approved plan except the bounded cases in `docs/README.md` §8. Route every change by type there.
 - **Size:** count added and deleted lines, including new files. Per session: bug fixes at most 50 changed lines; features and docs-only revisions at most 300. A file may have at most 500 lines. Stop before exceeding a limit; never split work to evade it. Refactor-specific numeric limits are undecided; escalate ambiguous boundaries.
@@ -103,7 +103,7 @@ Claude Code, Codex and other assigned agents share this repo. The Project Owner,
 - Review done; every finding resolved or answered.
 - Docs sync: the docs the change affects (update triggers in `docs/README.md` §5) are updated, or "none affected" is stated; `status.md` updated.
 - No secrets, no out-of-scope changes, no unapproved commit or push.
-- Session ends with unfinished work: a handoff exists and `status.md` links it.
+- Session ends with unfinished work: a handoff exists and `status.md` links it (on a claimed parallel branch, once the main-checkout writer records it: `docs/06-engineering/agent-collaboration.md` §4).
 
 ## 10. Continuity
 - Project facts live in `docs/`, never only in an agent's private memory or chat history.

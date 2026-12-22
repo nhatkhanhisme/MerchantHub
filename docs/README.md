@@ -190,7 +190,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 
 **Tracking:** one GitHub issue per plan. Tasks are checkboxes in the plan.
 
-**Status sync:** the session that changes a fact recorded in status.md updates status.md in that same session.
+**Status sync:** the session that changes a fact recorded in status.md updates status.md in that same session; a branch writer under a parallel claim hands the update to the main-checkout writer instead (`docs/06-engineering/agent-collaboration.md` §4).
 
 ### Change-type routing
 | Change type | Documents | Gates |
