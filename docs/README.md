@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft (v7) |
+| Status | In Review (v7) |
 | Owner | Project Owner |
 | Approved | 2026-12-20 (v6), 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
 | Updated | 2026-12-20 |
