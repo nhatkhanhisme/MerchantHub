@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
+| Status | Approved |
 | Owner | Project Owner |
-| Approved | 2026-12-20 (Phase 4 worklogs), 2026-12-18 (Phase 3 status and handoff), 2026-12-18 (Phase 2 portable rules), 2026-12-17 (Phase 1 privacy revision) |
+| Approved | 2026-12-22 (Phase 5 orchestration protocol), 2026-12-20 (Phase 4 worklogs), 2026-12-18 (Phase 3 status and handoff), 2026-12-18 (Phase 2 portable rules), 2026-12-17 (Phase 1 privacy revision) |
 | Updated | 2026-12-20 |
 
 How agents share work on MerchantHub. This file is the complete Direct Mode protocol; Orchestrated Mode adds only `agent-orchestration.md`. `AGENTS.md` §8 is the summary; this file owns the protocol. Document rules stay in `docs/README.md`.

@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Class | Living |
-| State | Open |
+| State | Closed |
 | Date | 2026-12-20 |
 | Branch | `docs/agent-orchestration` from `develop` at `5652190`, local only |
 | From → to | Claude Code (Draft writer) → Codex (Reviewer) |
 | Role requested | Reviewer: independent read-only review of the committed Draft range |
-| Base / HEAD | `5652190` / the Draft commit (branch tip) |
-| Working tree | Clean at the Draft commit |
+| Base / HEAD | `5652190` / the approval commit (parent `989edb2`) |
+| Working tree | Clean at the approval commit |
 | Status snapshot | [status.md](../status.md) |
 
 Opened under the Approved Phase 4 rules at `5652190`, which govern this revision; the Draft cannot authorize its own adoption. In scope: `AGENTS.md` v6, `docs/README.md` v7 and the new `agent-orchestration.md` (Full gate, Draft; agent review required); `agent-collaboration.md` and `_templates/status.md` (Light gate, Draft); the shared `cross-review` skill (no gate class of its own; listed for explicit consideration in the approval set). `status.md` and this record are Living. No worklog: a Draft is not a meaningful outcome (`agent-collaboration.md` §10).
@@ -246,7 +246,19 @@ Pending approval set:
 
 Executed before the preparation commit: `git diff --check` exit 0; before this paragraph, preparation `e4e6ad1..` +28/-7 (5 paths), and the session, which also made the Round 5 correction (51 lines), at 86 of 300; cumulative `5652190..` +424/-50 (9 paths; a scope measure); the three Full-gate documents differ from `e4e6ad1` only in their status line; `agent-collaboration.md`, `_templates/status.md`, both shared skills and `CLAUDE.md` are byte-identical to `e4e6ad1`; this record has 0 deleted lines, and all 230 earlier lines remain in their original order; 14 relative links, 0 broken; both shared skills parse with PyYAML and their `.claude/skills/` links resolve; privacy grep on added lines, no match; longest changed file this record. Walkthrough only: gate states against `docs/README.md` §2. Not run: application tests, runtime pilots, workers, independent review of this commit.
 
+## Decision
+The Project Owner explicitly approved the complete Phase 5 revision on 2026-12-22 at `989edb2` (the final review preparation snapshot). Three distinct facts: Codex reviewed up to `e4e6ad1` (Round 6: **READY**, Critical 0, Important 0, Minor 0, Blocked 0; R4-01 and R5-01 resolved; all ten targeted scenarios satisfied); Hermes (Planner) verified the preparation `989edb2` against `e4e6ad1` (five paths; the three Full-gate documents changed only their status line; `agent-collaboration.md`, `_templates/status.md`, both shared skills and `CLAUDE.md` byte-identical; all 230 earlier lines of this record preserved in order; Round 6 entries match the independent report; 14 relative links, 0 broken; skill frontmatter and symlinks valid; no targeted privacy match; whitespace clean; B1 and B2 preserved); the Project Owner approved `989edb2`. Codex did not review `989edb2`.
+
+Approved set, seven items:
+- Full gate, Approved: `AGENTS.md` v6, `docs/README.md` v7, `docs/06-engineering/agent-orchestration.md`.
+- Light gate, Approved: `docs/06-engineering/agent-collaboration.md` and the `docs/_templates/status.md` revision (the template carries no approval metadata).
+- Shared skill, approved separately, no gate class: `.agents/skills/handoff/SKILL.md`.
+- Shared skill, approved separately, no gate class: `.agents/skills/cross-review/SKILL.md`.
+
+Living, without approval states: `docs/07-progress/status.md` and this record. Approval activates no orchestration and replaces no role assignment; B1 and B2 stay in force; Direct Mode stays the operating mode. Nothing has been pushed, integrated, activated or validated at runtime. This record closes in the approval commit (parent `989edb2`) and is not edited afterwards.
+
 ## Next
+- Final (Project Owner decision, 2026-12-22; supersedes every instruction below, including the one marked Current, which stay as history): none in this record. `status.md` holds the next action (Hermes verifies the approval commit; publication needs its own explicit authorization). Out of scope: push, PR, merge, delegation, orchestration activation, runtime pilots, Phase 6.
 - Current (final review preparation, 2026-12-22; supersedes the instructions below, which stay as history): Hermes (Planner) verifies the preparation evidence; then the Project Owner decides on the pending approval set in Round 6. Out of scope: push, PR, merge, delegation, orchestration activation, runtime pilots (Phases 6 to 8).
 - Codex re-reviews per the Reviewer line and Review base in `status.md`, when the Project Owner relays the assignment. Out of scope: approval, push, PR, merge, delegation, runtime pilots (Phases 6 to 8).
 - Historical, superseded Draft instruction (`fb612f2`), kept unchanged: Codex reviews the Draft range read-only from the Reviewer line and Review base in `status.md`, when the Project Owner relays the assignment. Out of scope: approval, push, PR, merge, delegation, runtime pilots (Phases 6 to 8).

@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | In Review (v7) |
+| Status | Approved (v7) |
 | Owner | Project Owner |
-| Approved | 2026-12-20 (v6), 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
+| Approved | 2026-12-22 (v7), 2026-12-20 (v6), 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
 | Updated | 2026-12-20 |
 | Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with the Project Owner's answers |
 

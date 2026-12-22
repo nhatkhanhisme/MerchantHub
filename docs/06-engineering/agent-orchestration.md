@@ -2,8 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | In Review |
+| Status | Approved |
 | Owner | Project Owner |
+| Approved | 2026-12-22 |
 | Gate | Full rule document (`docs/README.md` §§2, 5) |
 | Updated | 2026-12-20 |
 
