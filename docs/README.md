@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved (v6) |
+| Status | Approved (v7) |
 | Owner | Project Owner |
-| Approved | 2026-12-20 (v6), 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
-| Updated | 2026-12-19 |
+| Approved | 2026-12-22 (v7), 2026-12-20 (v6), 2026-12-18 (v5), 2026-12-18 (v4), 2026-12-17 (v3), 2026-12-17 (v2), 2026-12-13 (v1) |
+| Updated | 2026-12-20 |
 | Source | Proposal `docs/_drafts/docs-architecture.md` (commit 54846ea), with the Project Owner's answers |
 
 This file owns the rules for documents: statuses, gates, labels, the tree, ownership, naming, IDs and traceability. Agent behaviour (context loading, reviews, docs sync, handoffs) lives in `/AGENTS.md`, shared by every agent; Claude Code-only additions live in `/CLAUDE.md`.
@@ -34,7 +34,7 @@ ADR:  Proposed (= Draft) ──commit──▶ agent review ──findings resol
 - Changing an Approved document sends it back through its gate. Full: the revision returns to Draft, is committed, gets the agent review, then moves to In Review. Light: back to Draft.
 - **ADR path:** a new ADR is created `Proposed`, which is its Draft state: Proposed does not mean reviewed. Commit it, run the agent review on that commit, and record findings and resolutions in the ADR's own Review section. Only then does the Project Owner accept or reject it.
 - An Accepted ADR is never edited to change its decision. A new ADR with `Supersedes` replaces it, and the Project Owner marks the old one `Superseded by ADR-nnnn`.
-- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. In order: the writer records the findings and resolutions, labelled by reviewer, in one review record per unit (`docs/07-progress/handoffs/`), appended each round and linked from `status.md`; that evidence is committed before the Project Owner is asked to approve; the Project Owner decides; the record is closed in the commit that records the decision. The approval commit may cite the record; its message is not the only record, because commit bodies are lost on a squash merge.
+- **Rule documents** (this file, `AGENTS.md`, `CLAUDE.md`, `agent-collaboration.md`, `agent-orchestration.md`) have no Review section. Exception, at the Project Owner's request: they are reviewed in chat. The Full-gate order still applies to those that have a Full gate: the Draft is committed, the review runs on that committed range, and only then does the Project Owner approve. While the review runs, `status.md` records the review base and Owner. In order: the writer records the findings and resolutions, labelled by reviewer, in one review record per unit (`docs/07-progress/handoffs/`), appended each round and linked from `status.md`; that evidence is committed before the Project Owner is asked to approve; the Project Owner decides; the record is closed in the commit that records the decision. The approval commit may cite the record; its message is not the only record, because commit bodies are lost on a squash merge.
 - Editorial fixes (typos, formatting, broken links; no change in meaning) to an Approved document, including an Accepted ADR, need no new approval. Use a separate commit prefixed `docs(editorial):` and mention it in the session report.
 - A plan becomes Implemented when its last task is merged. A spec becomes Implemented when every one of its ACs is covered by merged plans. The status change is committed on the branch, so it reaches `develop` only through the Project Owner's merge.
 
@@ -77,7 +77,8 @@ docs/
     roadmap.md                              On demand    trigger: PRD approved with more than one milestone
     plans/<PLAN-ID>-<name>.md               On demand    trigger: a spec is Approved
   06-engineering/
-    agent-collaboration.md                  Now          roles, ownership, handoff and review between agents
+    agent-collaboration.md                  Now          roles, ownership, handoff and review between agents (complete Direct Mode)
+    agent-orchestration.md                  Now          Orchestrated Mode: activation, authority, contracts, recovery
     testing-strategy.md                     On demand    trigger: before the first plan
     coding-standards.md                     On demand    trigger: first repeated review finding, or first plan needing a convention no ADR covers
     error-handling.md                       On demand    trigger: before the first endpoint
@@ -108,6 +109,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | AGENTS.md | Shared agent behaviour, harness skill per stage, navigation, verified repo facts | this file | Every agent session | Workflow change | Full |
 | CLAUDE.md | Claude Code-only settings, skills and tools | AGENTS.md | Claude Code sessions | Claude Code change | Full |
 | agent-collaboration.md | Roles, ownership, handoff and review protocol between agents | AGENTS.md | Every multi-agent task | Protocol change | Light |
+| agent-orchestration.md | Orchestrated Mode: activation, authority, Task Brief and Worker Result, escalation, recovery | AGENTS.md, agent-collaboration.md | Orchestrators and workers in Orchestrated Mode | Orchestration change | Full |
 | docs/README.md | Document rules | — | All authors | Rule change | Full |
 | constraints.md | Imposed limits | — | PRD, ADRs | Limit change | Light |
 | glossary.md | Terms | — | All docs | New or changed term | Light |
@@ -125,7 +127,7 @@ Each kind of information has exactly one owner. Other documents link to it and n
 | 05-planning/README.md | PLAN-ID registry | — | Plan authors | New plan | Living |
 | roadmap.md | Milestone sequence and rationale | PRD, GitHub milestones | status, plans | Sequence change | Light |
 | plans/*.md | Technical approach, tasks, review, evidence | spec, ADRs, architecture | Implementation | Plan change | Full; checkboxes and evidence: Living |
-| 06-engineering/* | Engineering conventions | ADRs, security-model | Implementation, review | Convention change | Light |
+| Other 06-engineering/* | Engineering conventions | ADRs, security-model | Implementation, review | Convention change | Light |
 | _templates/ | Document templates | README, AGENTS.md | All authors | Document type or rule change | Light |
 | status.md | Current snapshot | plans, roadmap | Every session | End of every task | Living |
 | handoffs/*.md | Session narrative | status | Next session | Transfer, unfinished session or rule review | Living |
@@ -188,7 +190,7 @@ AGENTS.md maps each stage to its harness skill. This table owns what happens to 
 
 **Tracking:** one GitHub issue per plan. Tasks are checkboxes in the plan.
 
-**Status sync:** the session that changes a fact recorded in status.md updates status.md in that same session.
+**Status sync:** the session that changes a fact recorded in status.md updates status.md in that same session; a branch writer under a parallel claim hands the update to the main-checkout writer instead (`docs/06-engineering/agent-collaboration.md` §4).
 
 ### Change-type routing
 | Change type | Documents | Gates |

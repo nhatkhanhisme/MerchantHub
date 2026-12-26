@@ -1,11 +1,11 @@
 ---
 name: cross-review
-description: Use in MerchantHub when asked to independently review work another agent handed off (a code diff, branch, spec, plan or ADR), or when assigned the Reviewer role. Read-only on the work; writes findings to the owning document's Review section.
+description: Use in MerchantHub when asked to independently review work another agent handed off (a code diff, branch, spec, plan or ADR), or when assigned the Reviewer role. Read-only on the work; enters findings in the owning document's Review section only when the assignment explicitly authorizes it, otherwise reports them.
 ---
 
 # Cross-review
 
-An independent review by an agent that did not do the work. Protocol: `docs/06-engineering/agent-collaboration.md`.
+An independent review by an agent that did not write, correct or direct the work in substance; otherwise stop. Protocol: `docs/06-engineering/agent-collaboration.md`.
 
 ## Steps
 1. **Load only what the review needs:** `AGENTS.md`, `docs/07-progress/status.md` (Owner, review base, scope), the documents it links (spec, plan, ADRs), and `docs/README.md` for docs reviews. Read the latest handoff only if `status.md` links one for this task. It is history; `status.md` wins on any conflict.
@@ -18,12 +18,12 @@ An independent review by an agent that did not do the work. Protocol: `docs/06-e
    - Secrets, hard-coded environment values, weakened safety checks.
    - Conventions: only the ones that exist in `docs/` or ADRs. Never invent one.
    - Docs: statuses, IDs, gates, links, and docs sync per `docs/README.md`.
-4. **Write the findings** as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<tool> (Reviewer, cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only the Project Owner can close (a missing decision or input) is tagged `[Blocked: Project Owner]` instead of a severity. Leave Resolution empty for the implementer. If the document has no Review section, report in chat and say so.
+4. **Record the findings.** Only with explicit authorization, enter them as rows in the Review table of the owning document (`| Reviewer | Finding | Resolution |`). Reviewer: `<tool> (Reviewer, cross-review), <date>`. Finding: `[Critical|Important|Minor] path:line — problem; why it matters; suggested fix`. A gap only the Project Owner can close (a missing decision or input) is tagged `[Blocked: Project Owner]` instead of a severity. Leave Resolution empty for the implementer. Without that authorization, or if the document has no Review section, report them in chat, edit nothing and say so.
 5. **Verdict in chat:** "ready", "ready after minor fixes" or "not ready", with the count per severity. `[Blocked: Project Owner]` items are counted separately and do not make the verdict "not ready" on their own.
 
 Follow `AGENTS.md` §10 when attributing work and quoting evidence.
 
 ## Never
-- Edit code, tests or the reviewed text outside the Review section.
+- Edit code, tests or the reviewed text, or a Review section you are not authorized to edit.
 - Fix findings yourself, commit, or push.
 - Report a finding you have not checked against the file.

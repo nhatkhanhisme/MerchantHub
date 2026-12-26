@@ -1,6 +1,6 @@
 # MerchantHub — Agent Instructions
 
-Status: Approved · Version: v5 · Updated: 2026-12-19
+Status: Approved · Version: v6 · Updated: 2026-12-20
 
 Shared entry point for every AI coding agent. Codex reads this file natively; Claude Code imports it from `CLAUDE.md`. Tool-specific additions live only in `CLAUDE.md` (Claude Code) and `.codex/config.toml` (Codex). Document rules live in `docs/README.md`. If another instruction contradicts this file, stop and ask.
 
@@ -19,7 +19,7 @@ Read only what the task needs.
    - docs work: `docs/README.md`
    - feature work: the feature spec, the architecture docs and ADRs it links, the plan
    - bug fix: the feature spec and its tests
-   - work involving another agent (handoff, review, parallel work): `docs/06-engineering/agent-collaboration.md`
+   - work involving another agent (handoff, review, parallel work): `docs/06-engineering/agent-collaboration.md`; in Orchestrated Mode also `docs/06-engineering/agent-orchestration.md`
 3. Never scan the whole repo. Skip generated and IDE files (`server/target/`, `.idea/`, `.vscode/`).
 
 - **Conflicts:** Approved beats Draft. A superseding ADR wins. Any other conflict: stop and ask.
@@ -39,7 +39,7 @@ The Project Owner is responsible for every zone and is the sole approver.
 
 ## 4. Hard limits
 - **Branches:** work on a topic branch created from `develop`. Never commit to `develop` or `main` directly. Branches merge into `develop` by squash merge; the Project Owner performs the merge.
-- **Commits:** one commit per reviewable unit: the Draft commit, then one "address review" commit per review round. `status.md` and any handoff change go in the same commit as the work.
+- **Commits:** one commit per reviewable unit: the Draft commit, then one "address review" commit per review round. `status.md` and any handoff change go in the same commit as the work; on a claimed parallel branch, see `docs/06-engineering/agent-collaboration.md` §4.
 - **Authorization:** within an explicitly assigned task, perform routine checks, collect evidence and correct in-scope findings without asking again. A local commit requires explicit authorization covering it. Never infer authorization to push, write to GitHub, merge, deploy, delete files, change dependencies or expand permissions.
 - **Plan first:** plan multi-file work. Application code requires an Approved plan except the bounded cases in `docs/README.md` §8. Route every change by type there.
 - **Size:** count added and deleted lines, including new files. Per session: bug fixes at most 50 changed lines; features and docs-only revisions at most 300. A file may have at most 500 lines. Stop before exceeding a limit; never split work to evade it. Refactor-specific numeric limits are undecided; escalate ambiguous boundaries.
@@ -91,18 +91,19 @@ Manual fallback: discover requirements and record open questions in the spec; pl
 - **Backlog:** GitHub Issues and Projects in `nhatkhanhisme/MerchantHub`. One issue per plan; tasks are plan checkboxes; one PR per task, referencing the plan's issue.
 
 ## 8. Working with another agent
-Claude Code and Codex share this repo. The Project Owner assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Agents do not talk to each other directly: everything passes through git-tracked files, relayed by the Project Owner.
-- **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md`, never Owner.
+Claude Code, Codex and other assigned agents share this repo. The Project Owner, or in Orchestrated Mode an orchestrator within its grants, assigns a role (Planner, Implementer, Reviewer, Tester) per task; no role is tied to a tool. Everything the next agent needs passes through git-tracked files.
+- **Modes.** Direct Mode is the default and a complete workflow: the Project Owner assigns and relays, and agents do not talk to each other directly. Orchestrated Mode applies to a task only while every activation condition in `docs/06-engineering/agent-orchestration.md` §2 holds; an approved protocol or an available tool authorizes nothing by itself.
+- **One writer per branch.** Writing changes hands only when the assignment says so, by setting Writer in `status.md` or changing a parallel claim, never Owner.
 - Task Owner, writer and reviewer are different things. A reviewer starts from the Reviewer line and Review base in `status.md`, does not commit, and never moves write ownership.
 - Write a handoff or review record only as `docs/06-engineering/agent-collaboration.md` §8 says (a transfer of writing, an unfinished session, or a rule-document review), using `handoff` if available or the manual fallback in §7. Otherwise `status.md` is the record. Review another agent's work independently using `cross-review` if available or the manual fallback.
-- Full protocol: `docs/06-engineering/agent-collaboration.md`.
+- Full protocol: `docs/06-engineering/agent-collaboration.md`; Orchestrated Mode: `docs/06-engineering/agent-orchestration.md`.
 
 ## 9. Definition of Done
 - Acceptance criteria met and covered by passing tests (`./mvnw test`), or "docs only, no verification command" stated.
 - Review done; every finding resolved or answered.
 - Docs sync: the docs the change affects (update triggers in `docs/README.md` §5) are updated, or "none affected" is stated; `status.md` updated.
 - No secrets, no out-of-scope changes, no unapproved commit or push.
-- Session ends with unfinished work: a handoff exists and `status.md` links it.
+- Session ends with unfinished work: a handoff exists and `status.md` links it (on a claimed parallel branch, once the main-checkout writer records it: `docs/06-engineering/agent-collaboration.md` §4).
 
 ## 10. Continuity
 - Project facts live in `docs/`, never only in an agent's private memory or chat history.
